@@ -55,7 +55,10 @@ interface Project {
   title: string;
   category: Localized;
   description: Localized;
-  github: string;
+  /** Public repository URL — omit for private repositories */
+  github?: string;
+  /** Show a "Private Repository" note instead of a GitHub button */
+  privateRepo?: boolean;
   /** Optional live demo URL — a "Live Demo" button appears when set */
   demo?: string;
   /** Optional download URL (e.g. GitHub Releases) */
@@ -128,9 +131,8 @@ const PROJECTS: Project[] = [
       en: "An internal web application for service billing, deployed in production and developed as an alternative to an Access-based billing process. It allows technicians to record service hours by client and project while administrators manage billing, generate invoices, and produce service-hour reports.",
       es: "Una aplicación web interna de facturación de servicios, desplegada en producción y desarrollada como alternativa a un proceso de facturación basado en Access. Permite a los técnicos registrar horas de servicio por cliente y proyecto, mientras los administradores gestionan la facturación, generan facturas y preparan reportes de horas de servicio.",
     },
-    github: "https://github.com/Puppywill/Service-Billing-System",
     production: "https://services.sbdpr.com/",
-    githubLabel: "viewOnGithub",
+    privateRepo: true,
     image: "/screenshots/service-billing-system-dashboard.webp",
     width: 1600,
     height: 900,
@@ -292,10 +294,18 @@ const others = PROJECTS.filter((p) => !p.featured);
                 {t("projects.viewProduction")}
               </SocialPill>
             )}
-            <SocialPill href={project.github}>
-              <GithubIcon class="size-4 md:size-5" />
-              {project.githubLabel === "viewOnGithub" ? t("projects.viewOnGithub") : t("projects.viewCode")}
-            </SocialPill>
+            {project.github && (
+              <SocialPill href={project.github}>
+                <GithubIcon class="size-4 md:size-5" />
+                {project.githubLabel === "viewOnGithub" ? t("projects.viewOnGithub") : t("projects.viewCode")}
+              </SocialPill>
+            )}
+            {project.privateRepo && (
+              <span class="inline-flex items-center gap-x-1.5 self-center text-xs text-white/50">
+                <GithubIcon class="size-3.5" />
+                {t("projects.privateRepo")}
+              </span>
+            )}
             {project.demo && (
               <SocialPill href={project.demo}>
                 <ExternalLinkIcon class="size-4 md:size-5" />
@@ -347,10 +357,12 @@ const others = PROJECTS.filter((p) => !p.featured);
           </ul>
 
           <div class="mt-5 flex flex-wrap gap-3">
-            <SocialPill href={project.github}>
-              <GithubIcon class="size-4 md:size-5" />
-              {t("projects.viewCode")}
-            </SocialPill>
+            {project.github && (
+              <SocialPill href={project.github}>
+                <GithubIcon class="size-4 md:size-5" />
+                {t("projects.viewCode")}
+              </SocialPill>
+            )}
             {project.demo && (
               <SocialPill href={project.demo}>
                 <ExternalLinkIcon class="size-4 md:size-5" />

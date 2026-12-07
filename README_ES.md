@@ -62,7 +62,7 @@ Tecnologías utilizadas:
 
 Sitio en producción: [https://services.sbdpr.com/](https://services.sbdpr.com/) _(sistema interno — acceso solo para usuarios autorizados)_
 
-GitHub: [https://github.com/Puppywill/Service-Billing-System](https://github.com/Puppywill/Service-Billing-System)
+Código fuente: Repositorio privado
 
 ### Help Desk Ticket System
 
