@@ -39,9 +39,9 @@ GitHub: [https://github.com/Puppywill/Puppywill-AI-Clipper](https://github.com/P
 
 ![Service Billing System Dashboard](public/screenshots/service-billing-system-dashboard.webp)
 
-Aplicación web interna desarrollada como alternativa a un proceso de facturación de servicios basado en Access. Permite a los técnicos registrar horas de servicio por cliente y proyecto, mientras los administradores gestionan la facturación, generan facturas en PDF y producen reportes de horas de servicio.
+Aplicación web interna desplegada en producción, desarrollada como alternativa a un proceso de facturación de servicios basado en Access. Permite a los técnicos registrar horas de servicio por cliente y proyecto, mientras los administradores gestionan la facturación, generan facturas en PDF y producen reportes de horas de servicio.
 
-Estado: Pendiente de despliegue en producción
+Estado: En producción 🟢
 
 Funciones principales:
 
@@ -59,6 +59,8 @@ Tecnologías utilizadas:
 - Node.js
 - Express
 - SQL Server
+
+Sitio en producción: [https://services.sbdpr.com/](https://services.sbdpr.com/) _(sistema interno — acceso solo para usuarios autorizados)_
 
 GitHub: [https://github.com/Puppywill/Service-Billing-System](https://github.com/Puppywill/Service-Billing-System)
 

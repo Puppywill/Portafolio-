@@ -77,6 +77,7 @@ export const ui = {
     "projects.download": "Download for Windows",
     "projects.viewCode": "View Code",
     "projects.viewOnGithub": "View on GitHub",
+    "projects.viewProduction": "View Production Site",
     "projects.liveDemo": "Live Demo",
     "projects.moreOn": "More work on",
 
@@ -162,6 +163,7 @@ export const ui = {
     "projects.download": "Descargar para Windows",
     "projects.viewCode": "Ver código",
     "projects.viewOnGithub": "Ver en GitHub",
+    "projects.viewProduction": "Ver sitio en producción",
     "projects.liveDemo": "Demo en vivo",
     "projects.moreOn": "Más proyectos en",
 
