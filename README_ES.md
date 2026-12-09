@@ -60,7 +60,7 @@ Tecnologías utilizadas:
 - Express
 - SQL Server
 
-Sitio en producción: [https://services.sbdpr.com/](https://services.sbdpr.com/) _(sistema interno — acceso solo para usuarios autorizados)_
+Sitio en producción: [https://services.sbdapp.online/](https://services.sbdapp.online/) _(sistema interno — acceso solo para usuarios autorizados)_
 
 Código fuente: Repositorio privado
 
