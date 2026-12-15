@@ -37,7 +37,9 @@ GitHub: [https://github.com/Puppywill/Puppywill-AI-Clipper](https://github.com/P
 
 ### Service Billing System
 
-![Service Billing System Dashboard](public/screenshots/service-billing-system-dashboard.webp)
+![Pantalla de inicio de sesión de Service Billing System](public/screenshots/service-billing-system-login.webp)
+
+Tipo: Aplicación web Full-Stack · SQL Server
 
 Aplicación web interna desplegada en producción, desarrollada como alternativa a un proceso de facturación de servicios basado en Access. Permite a los técnicos registrar horas de servicio por cliente y proyecto, mientras los administradores gestionan la facturación, generan facturas en PDF y producen reportes de horas de servicio.
 

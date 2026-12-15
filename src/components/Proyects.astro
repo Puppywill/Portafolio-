@@ -66,6 +66,8 @@ interface Project {
   /** Optional production URL for a real deployed system (not a public demo) */
   production?: string;
   image: string;
+  /** Optional custom alt text; defaults to "Screenshot of {title}" */
+  imageAlt?: Localized;
   width: number;
   height: number;
   tags: Tag[];
@@ -119,8 +121,8 @@ const PROJECTS: Project[] = [
   {
     title: "Service Billing System",
     category: {
-      en: "Internal Web Application · SQL Server",
-      es: "Aplicación web interna · SQL Server",
+      en: "Full-Stack Web Application · SQL Server",
+      es: "Aplicación web Full-Stack · SQL Server",
     },
     status: {
       en: "Live in Production",
@@ -133,9 +135,13 @@ const PROJECTS: Project[] = [
     },
     production: "https://services.sbdapp.online/",
     privateRepo: true,
-    image: "/screenshots/service-billing-system-dashboard.webp",
-    width: 1600,
-    height: 900,
+    image: "/screenshots/service-billing-system-login.webp",
+    imageAlt: {
+      en: "Service Billing System (SBD Service) login screen",
+      es: "Pantalla de inicio de sesión de Service Billing System (SBD Service)",
+    },
+    width: 1902,
+    height: 888,
     tags: [TAGS.Html, TAGS.Css, TAGS.JavaScript, TAGS.Node, TAGS.Express, TAGS.Sql],
     features: {
       en: [
@@ -213,13 +219,13 @@ const others = PROJECTS.filter((p) => !p.featured);
         <button
           type="button"
           data-lightbox={project.image}
-          data-alt={`${t("a11y.screenshotOf")} ${project.title}`}
+          data-alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
           aria-label={`${t("a11y.enlargeScreenshot")} ${project.title}`}
           class="relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-black/30 shadow-xl shadow-black/40"
         >
           <img
             src={project.image}
-            alt={`${t("a11y.screenshotOf")} ${project.title}`}
+            alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
             width={project.width}
             height={project.height}
             loading="lazy"
@@ -327,13 +333,13 @@ const others = PROJECTS.filter((p) => !p.featured);
         <button
           type="button"
           data-lightbox={project.image}
-          data-alt={`${t("a11y.screenshotOf")} ${project.title}`}
+          data-alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
           aria-label={`${t("a11y.enlargeScreenshot")} ${project.title}`}
           class="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black/30"
         >
           <img
             src={project.image}
-            alt={`${t("a11y.screenshotOf")} ${project.title}`}
+            alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
             width={project.width}
             height={project.height}
             loading="lazy"
