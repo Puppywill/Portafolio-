@@ -1,8 +1,22 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
-import { getLang, type Localized } from "../i18n/ui";
+import { getLang, useTranslations, type Localized } from "../i18n/ui";
 
 const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// What this experience covers, for a quick read. Every area is backed by the roles below.
+const FOCUS: Localized[] = [
+  { en: "IT Support", es: "Soporte IT" },
+  { en: "Help Desk", es: "Help Desk" },
+  { en: "Database Support", es: "Soporte de bases de datos" },
+  { en: "SQL Server", es: "SQL Server" },
+  { en: "Software Development", es: "Desarrollo de software" },
+  { en: "Quality Assurance", es: "Control de calidad (QA)" },
+  { en: "Technical Documentation", es: "Documentación técnica" },
+  { en: "Networking", es: "Redes" },
+  { en: "Troubleshooting", es: "Diagnóstico y resolución de problemas" },
+];
 
 interface Job {
   date: Localized;
@@ -87,11 +101,25 @@ const EXPERIENCE: Job[] = [
 ];
 ---
 
-<ol class="relative ml-2 border-s border-white/15 md:ml-3">
+<div data-reveal class="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-baseline md:gap-8">
+  <h3 id="focus-title" class="shrink-0 text-sm font-semibold text-paper">{t("experience.focus")}</h3>
+  <ul aria-labelledby="focus-title" class="flex flex-wrap gap-2">
+    {
+      FOCUS.map((area) => (
+        <li class="rounded-full border border-violet-300/20 bg-violet-500/[0.08] px-3.5 py-1.5 text-sm font-medium text-violet-100">
+          {area[lang]}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<ol class="timeline relative">
   {
     EXPERIENCE.map((job, i) => (
-      <li class="mb-8 ms-5 last:mb-0 sm:ms-6 md:ms-8" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+      <li class="timeline-item relative pb-10 last:pb-0 md:pb-14" data-reveal style={`--reveal-delay:${i * 80}ms`}>
         <ExperienceItem
+          index={i + 1}
           date={job.date[lang]}
           title={job.title[lang]}
           company={job.company}
@@ -103,3 +131,22 @@ const EXPERIENCE: Job[] = [
     ))
   }
 </ol>
+
+<style>
+  /* Rail joining the timeline markers */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 15px;
+    width: 1px;
+    background: linear-gradient(180deg, rgb(196 181 253 / 0.5), rgb(196 181 253 / 0.08));
+  }
+
+  @media (min-width: 1024px) {
+    .timeline::before {
+      left: calc(220px + 15px);
+    }
+  }
+</style>

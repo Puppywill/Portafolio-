@@ -4,18 +4,12 @@ import { getLang, useTranslations } from "../i18n/ui";
 const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
-<span class="relative inline-flex overflow-hidden rounded-full p-px">
-  <span
-    aria-hidden="true"
-    class="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
-  ></span>
-  <span
-    class="inline-flex h-full w-full items-center justify-center gap-x-2 rounded-full bg-slate-950/90 px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl"
-  >
-    <span class="relative flex size-2" aria-hidden="true">
-      <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
-      <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
-    </span>
-    {t("hero.available")}
+<span
+  class="inline-flex items-center gap-x-2 rounded-full border border-emerald-300/25 bg-emerald-400/[0.07] px-3 py-1.5 text-sm font-medium text-emerald-100 transition-colors duration-300 hover:border-emerald-300/45 hover:bg-emerald-400/[0.12]"
+>
+  <span class="relative flex size-2" aria-hidden="true">
+    <span class="absolute inline-flex size-full animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden"></span>
+    <span class="relative inline-flex size-2 rounded-full bg-live"></span>
   </span>
+  {t("hero.available")}
 </span>

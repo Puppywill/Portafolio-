@@ -12,8 +12,14 @@ import SchoolIcon from "./icons/School.astro";
 import ToolsIcon from "./icons/Tools.astro";
 import MapPinIcon from "./icons/MapPin.astro";
 import ArrowRightIcon from "./icons/ArrowRight.astro";
+import HtmlIcon from "./icons/Html.astro";
+import CssIcon from "./icons/Css.astro";
+import JavaScriptIcon from "./icons/JavaScript.astro";
+import NodeJsIcon from "./icons/NodeJs.astro";
+import ExpressIcon from "./icons/Express.astro";
+import SqlServerIcon from "./icons/SqlServer.astro";
+import WindowsIcon from "./icons/Windows.astro";
 
-import SocialPill from "./SocialPill.astro";
 import SectionContainer from "./SectionContainer.astro";
 import SectionHeading from "./SectionHeading.astro";
 import Experience from "./Experience.astro";
@@ -22,102 +28,194 @@ import EducationCards from "./EducationCards.astro";
 import Skills from "./Skills.astro";
 import Contact from "./Contact.astro";
 import Badge from "./Badge.astro";
+import WRMark from "./WRMark.astro";
 import { CONTACT } from "../data/contact";
-import { getLang, useTranslations } from "../i18n/ui";
+import { getLang, homePath, useTranslations } from "../i18n/ui";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
+const ROLES = [t("hero.role.dev"), t("hero.role.it"), t("hero.role.db")];
 const HIGHLIGHTS = [t("hero.highlight.degree"), t("hero.highlight.cert"), t("hero.highlight.bilingual")];
+
+// The layers of a real application I build and support — the same stack as Service Billing System.
+const LAYERS = [
+  {
+    name: t("hero.schema.interface"),
+    items: [
+      { label: "HTML", icon: HtmlIcon, color: "text-[#E34F26]" },
+      { label: "CSS", icon: CssIcon, color: "text-[#3d8fe0]" },
+      { label: "JavaScript", icon: JavaScriptIcon, color: "text-[#F7DF1E]" },
+    ],
+  },
+  {
+    name: t("hero.schema.server"),
+    items: [
+      { label: "Node.js", icon: NodeJsIcon, color: "text-[#5FA04E]" },
+      { label: "Express", icon: ExpressIcon, color: "text-zinc-200" },
+    ],
+  },
+  {
+    name: t("hero.schema.data"),
+    items: [{ label: "SQL Server", icon: SqlServerIcon, color: "text-[#e0504f]" }],
+  },
+  {
+    name: t("hero.schema.support"),
+    items: [{ label: t("hero.schema.supportItems"), icon: WindowsIcon, color: "text-[#3d9be9]" }],
+  },
+];
 ---
 
 <Layout title={t("meta.title")} description={t("meta.description")}>
-  <main id="main" class="px-4">
-    <SectionContainer id="top" class="pb-24 pt-16 sm:pt-20 md:pb-32 md:pt-32">
-      <div class="hero-in">
-        <div class="relative mb-6 w-fit">
-          <div aria-hidden="true" class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-violet-600 via-fuchsia-400 to-indigo-500 opacity-70 blur-md"></div>
-          <img
-            src="/proyects/profile-288.webp"
-            alt="William A. Rosado Pérez"
-            width="128"
-            height="128"
-            loading="eager"
-            decoding="async"
-            fetchpriority="high"
-            class="relative size-28 rounded-full border-2 border-white/20 object-cover md:size-32"
-          />
-        </div>
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <SectionContainer id="top" class="hero !pb-16 pt-[124px] sm:pt-[148px] lg:min-h-[min(100svh,980px)] lg:!pb-24 lg:pt-[168px]">
+      <div aria-hidden="true" class="hero-glow"></div>
 
-        <div class="mb-4 flex flex-wrap items-center gap-3">
+      <div class="grid items-center gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-12">
+        <div class="hero-in">
+          <div class="flex flex-wrap items-center gap-3">
+            <img
+              src="/proyects/profile-288.webp"
+              alt="William A. Rosado Pérez"
+              width="48"
+              height="48"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="size-12 rounded-full object-cover ring-2 ring-violet-300/30 ring-offset-2 ring-offset-[var(--wr-void)]"
+            />
+            <a
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("a11y.availableBadge")}
+              class="rounded-full"
+            >
+              <Badge />
+            </a>
+            <span class="inline-flex items-center gap-1.5 text-sm text-[var(--wr-faint)]">
+              <MapPinIcon class="size-4" />
+              {t("hero.location")}
+            </span>
+          </div>
+
+          <h1 class="mt-8">
+            <span class="block text-lg font-medium text-[var(--wr-muted)] sm:text-xl">{t("hero.greeting")}</span>
+            <span class="hero-name mt-2 block text-balance text-[2.6rem] font-extrabold leading-[0.98] tracking-[-0.045em] min-[375px]:text-[2.9rem] sm:text-6xl lg:text-[4.6rem] xl:text-[5.1rem]">
+              William A.<br />Rosado Pérez
+            </span>
+          </h1>
+
+          <div class="mt-6 overflow-hidden">
+            <ul aria-label={t("a11y.roles")} class="roles flex flex-col gap-1 text-base font-semibold text-lilac sm:flex-row sm:flex-wrap sm:gap-y-2 sm:text-lg">
+              {ROLES.map((role) => <li>{role}</li>)}
+            </ul>
+          </div>
+
+          <p class="mt-6 max-w-[58ch] text-pretty text-[1.0625rem] leading-relaxed text-[var(--wr-muted)] sm:text-lg">
+            {t("hero.bio")}
+          </p>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label={t("a11y.highlights")}>
+            {
+              HIGHLIGHTS.map((item) => (
+                <li class="rounded-full border border-[var(--wr-line)] bg-white/[0.03] px-3 py-1 text-sm text-[var(--wr-muted)]">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <a href={homePath(lang, "#contact")} class="wr-btn wr-btn-primary">
+              <MailIcon class="size-[18px]" />
+              {t("hero.contactMe")}
+            </a>
+            <a href={CONTACT.cv} download="William-Rosado-Resume.pdf" class="wr-btn wr-btn-ghost">
+              <DownloadIcon class="size-[18px]" />
+              {t("cta.downloadCv")}
+            </a>
+            <span aria-hidden="true" class="mx-1 hidden h-6 w-px bg-[var(--wr-line-hi)] sm:block"></span>
+            <nav aria-label={t("a11y.profiles")} class="flex items-center gap-2">
+              <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class="wr-icon-btn" aria-label="GitHub" title="GitHub">
+                <GithubIcon class="size-[18px]" />
+              </a>
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class="wr-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                <LinkedInIcon class="size-[18px]" />
+              </a>
+            </nav>
+          </div>
+
           <a
-            href={CONTACT.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("a11y.availableBadge")}
-            class="rounded-full"
-          >
-            <Badge />
-          </a>
-          <span class="inline-flex items-center gap-1 text-sm text-white/60">
-            <MapPinIcon class="size-4" /> {t("hero.location")}
-          </span>
-        </div>
-
-        <h1 class="text-balance text-[2rem] font-bold leading-tight tracking-tight text-white min-[375px]:text-4xl md:text-5xl">
-          {t("hero.greeting")}
-        </h1>
-        <p class="mt-3 text-balance bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-xl font-semibold text-transparent md:text-2xl">
-          {t("hero.role")}
-        </p>
-
-        <p class="mt-5 max-w-[680px] text-pretty text-lg leading-relaxed text-white/75 md:text-xl">
-          {t("hero.bio")}
-        </p>
-
-        <ul class="mt-6 flex flex-wrap gap-2" aria-label={t("a11y.highlights")}>
-          {
-            HIGHLIGHTS.map((item) => (
-              <li class="rounded-full border border-violet-400/20 bg-violet-500/10 px-3 py-1 text-sm text-violet-100/90">
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#projects"
-            class="group inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 font-medium text-white shadow-lg shadow-violet-900/40 transition hover:-translate-y-0.5 hover:bg-violet-500"
+            href={homePath(lang, "#projects")}
+            class="group mt-6 inline-flex items-center gap-2 rounded-full py-2 text-sm font-medium text-[var(--wr-muted)] transition-colors hover:text-paper"
           >
             {t("hero.viewProjects")}
-            <ArrowRightIcon class="size-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRightIcon class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
-          <SocialPill href={CONTACT.cv} download="William-Rosado-Resume.pdf" size="lg">
-            <DownloadIcon class="size-5" />
-            {t("cta.downloadCv")}
-          </SocialPill>
         </div>
 
-        <nav aria-label={t("a11y.profiles")} class="mt-5 flex flex-wrap gap-3">
-          <SocialPill href={CONTACT.linkedin}>
-            <LinkedInIcon class="size-4 md:size-5" />
-            LinkedIn
-          </SocialPill>
-          <SocialPill href={CONTACT.github}>
-            <GithubIcon class="size-4 md:size-5" />
-            GitHub
-          </SocialPill>
-          <SocialPill href={`mailto:${CONTACT.email}`}>
-            <MailIcon class="size-4 md:size-5" />
-            {t("hero.contactMe")}
-          </SocialPill>
-        </nav>
+        <!-- Stack schema: the layers I build and support, end to end -->
+        <figure class="schema wr-glass relative rounded-stage p-5 sm:p-7" aria-label={t("a11y.stackDiagram")}>
+          <div aria-hidden="true" class="schema-sheen"></div>
+          <figcaption class="flex items-center justify-between gap-4">
+            <span class="text-[15px] font-semibold text-paper">{t("hero.schema.title")}</span>
+            <WRMark id="wr-schema" class="h-3.5 w-auto opacity-80" />
+          </figcaption>
+
+          <ol class="layers relative mt-6">
+            <span aria-hidden="true" class="layers-rail"><span class="layers-pulse"></span></span>
+            {
+              LAYERS.map((layer, i) => (
+                <li class="layer relative grid grid-cols-[28px_minmax(0,1fr)] gap-x-4 pb-5 last:pb-0" style={`--i:${i}`}>
+                  <span aria-hidden="true" class="layer-node" style={`--i:${i}`} />
+                  <div class="rounded-2xl border border-[var(--wr-line)] bg-black/25 px-4 py-3">
+                    <p class="text-[13px] font-medium text-violet-200/85">{layer.name}</p>
+                    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                      {layer.items.map((item) => (
+                        <li class="inline-flex items-center gap-2 text-sm font-medium text-paper">
+                          <item.icon class={`size-4 shrink-0 ${item.color}`} />
+                          {item.label}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <a
+            href={homePath(lang, "#service-billing-system")}
+            class="group mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-400/[0.06] px-4 py-3 transition-colors duration-300 hover:border-emerald-300/40 hover:bg-emerald-400/10"
+          >
+            <span class="flex min-w-0 items-center gap-3">
+              <span aria-hidden="true" class="relative flex size-2 shrink-0">
+                <span class="absolute inline-flex size-full animate-ping rounded-full bg-live opacity-60 motion-reduce:hidden"></span>
+                <span class="relative inline-flex size-2 rounded-full bg-live"></span>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs text-emerald-200/80">{t("hero.schema.live")}</span>
+                <span class="block truncate text-sm font-semibold text-paper">Service Billing System</span>
+              </span>
+            </span>
+            <ArrowRightIcon class="size-4 shrink-0 text-emerald-200/80 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </figure>
       </div>
+
+      <a
+        href={homePath(lang, "#experience")}
+        class="scroll-cue absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-full p-2 text-xs font-medium text-[var(--wr-faint)] transition-colors hover:text-paper lg:flex"
+      >
+        {t("hero.scroll")}
+        <span aria-hidden="true" class="scroll-line"></span>
+      </a>
     </SectionContainer>
 
-    <SectionContainer id="experience" labelledby="experience-title">
-      <SectionHeading id="experience-title" eyebrow={t("experience.eyebrow")}>
+    <SectionContainer id="experience" labelledby="experience-title" class="pt-8">
+      <SectionHeading id="experience-title" subtitle={t("experience.subtitle")}>
         <Briefcase slot="icon" />
         {t("experience.title")}
       </SectionHeading>
@@ -125,7 +223,7 @@ const HIGHLIGHTS = [t("hero.highlight.degree"), t("hero.highlight.cert"), t("her
     </SectionContainer>
 
     <SectionContainer id="projects" labelledby="projects-title">
-      <SectionHeading id="projects-title" eyebrow={t("projects.eyebrow")} subtitle={t("projects.subtitle")}>
+      <SectionHeading id="projects-title" subtitle={t("projects.subtitle")}>
         <CodeIcon slot="icon" />
         {t("projects.title")}
       </SectionHeading>
@@ -133,7 +231,7 @@ const HIGHLIGHTS = [t("hero.highlight.degree"), t("hero.highlight.cert"), t("her
     </SectionContainer>
 
     <SectionContainer id="education" labelledby="education-title">
-      <SectionHeading id="education-title" eyebrow={t("education.eyebrow")}>
+      <SectionHeading id="education-title">
         <SchoolIcon slot="icon" />
         {t("education.title")}
       </SectionHeading>
@@ -141,38 +239,221 @@ const HIGHLIGHTS = [t("hero.highlight.degree"), t("hero.highlight.cert"), t("her
     </SectionContainer>
 
     <SectionContainer id="skills" labelledby="skills-title">
-      <SectionHeading id="skills-title" eyebrow={t("skills.eyebrow")}>
+      <SectionHeading id="skills-title" subtitle={t("skills.subtitle")}>
         <ToolsIcon slot="icon" />
         {t("skills.title")}
       </SectionHeading>
       <Skills />
     </SectionContainer>
 
-    <SectionContainer id="contact" labelledby="contact-title" class="md:pb-24">
+    <SectionContainer id="contact" labelledby="contact-title">
       <Contact />
     </SectionContainer>
   </main>
 </Layout>
 
 <style>
+  .hero-name {
+    background: linear-gradient(180deg, #ffffff 30%, #d9cffd 75%, #b29cfb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+  }
+
+  /* Roles separated by thin vertical rules. Every item carries its own rule on the left;
+     the list is pulled left so the rule of whichever item starts a line is clipped away
+     by the wrapper — no orphaned separators at any width or in any language. */
+  @media (min-width: 640px) {
+    .roles {
+      margin-left: calc(-0.85rem - 1px);
+    }
+
+    .roles li {
+      padding-inline: 0.85rem;
+      border-left: 1px solid rgb(196 181 253 / 0.35);
+      line-height: 1.1;
+    }
+  }
+
+  /* Ambient light that follows the pointer (fine pointers only, see script) */
+  .hero-glow {
+    position: absolute;
+    inset: -10% 0 0 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--mx, 70%) var(--my, 35%),
+      rgb(139 92 246 / 0.16),
+      transparent 70%
+    );
+    transition: background-position var(--wr-base) var(--wr-ease);
+  }
+
+  /* ----- Schema ----- */
+  .schema {
+    border-color: rgb(196 181 253 / 0.16);
+    box-shadow: var(--wr-shadow-lg);
+    overflow: hidden;
+  }
+
+  .schema-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(80% 50% at 100% 0%, rgb(139 92 246 / 0.18), transparent 70%),
+      linear-gradient(to right, rgb(196 181 253 / 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, rgb(196 181 253 / 0.05) 1px, transparent 1px) 0 0 / 28px 28px;
+    mask-image: linear-gradient(180deg, #000, transparent 85%);
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  }
+
+  .schema > :not(.schema-sheen) {
+    position: relative;
+  }
+
+  .layers-rail {
+    position: absolute;
+    left: 13.5px;
+    top: 22px;
+    bottom: 22px;
+    width: 1px;
+    background: linear-gradient(180deg, rgb(196 181 253 / 0.5), rgb(196 181 253 / 0.12));
+    overflow: hidden;
+  }
+
+  .layers-pulse {
+    position: absolute;
+    left: -1px;
+    top: -30%;
+    width: 3px;
+    height: 30%;
+    border-radius: 3px;
+    background: linear-gradient(180deg, transparent, #e9e3ff, transparent);
+    opacity: 0;
+  }
+
+  .layer-node {
+    position: relative;
+    margin-top: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid rgb(196 181 253 / 0.35);
+    background: radial-gradient(circle, var(--wr-lilac) 0 3px, rgb(15 13 24) 4px);
+    box-shadow: 0 0 0 4px rgb(8 7 13 / 0.9), 0 0 18px -2px rgb(139 92 246 / 0.7);
+  }
+
+  /* ----- Scroll cue ----- */
+  .scroll-line {
+    position: relative;
+    width: 1px;
+    height: 36px;
+    overflow: hidden;
+    background: rgb(196 181 253 / 0.18);
+  }
+
+  .scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, var(--wr-lilac));
+    transform: translateY(-100%);
+  }
+
+  /* ----- One orchestrated entrance ----- */
   @media (prefers-reduced-motion: no-preference) {
     .hero-in > * {
-      animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: rise var(--wr-slow) var(--wr-ease) both;
     }
 
-    .hero-in > *:nth-child(2) { animation-delay: 60ms; }
-    .hero-in > *:nth-child(3) { animation-delay: 120ms; }
-    .hero-in > *:nth-child(4) { animation-delay: 180ms; }
-    .hero-in > *:nth-child(5) { animation-delay: 240ms; }
-    .hero-in > *:nth-child(6) { animation-delay: 300ms; }
-    .hero-in > *:nth-child(7) { animation-delay: 360ms; }
-    .hero-in > *:nth-child(8) { animation-delay: 420ms; }
+    .hero-in > *:nth-child(2) { animation-delay: 70ms; }
+    .hero-in > *:nth-child(3) { animation-delay: 140ms; }
+    .hero-in > *:nth-child(4) { animation-delay: 200ms; }
+    .hero-in > *:nth-child(5) { animation-delay: 260ms; }
+    .hero-in > *:nth-child(6) { animation-delay: 320ms; }
+    .hero-in > *:nth-child(7) { animation-delay: 380ms; }
+
+    .schema {
+      animation: rise 900ms var(--wr-ease) 200ms both;
+    }
+
+    .layer {
+      animation: layer-in 600ms var(--wr-ease) both;
+      animation-delay: calc(450ms + var(--i) * 120ms);
+    }
+
+    /* Linear so the light reaches each node exactly when that node lights up */
+    .layers-pulse {
+      animation: pulse-down 3.2s linear 1.3s infinite;
+    }
+
+    .layer-node {
+      animation: node-hit 3.2s linear infinite;
+      animation-delay: calc(1.3s + ((var(--i) / 3) + 0.15) * 2.7826s);
+    }
+
+    .scroll-line::after {
+      animation: scroll-hint 2.2s var(--wr-ease) 1.5s infinite;
+    }
   }
 
-  @keyframes hero-in {
+  @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(16px);
     }
   }
+
+  @keyframes layer-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+
+  @keyframes node-hit {
+    0% {
+      box-shadow: 0 0 0 4px rgb(8 7 13 / 0.9), 0 0 26px 2px rgb(167 139 250 / 0.95);
+      border-color: rgb(233 227 255 / 0.9);
+    }
+    14%, 100% {
+      box-shadow: 0 0 0 4px rgb(8 7 13 / 0.9), 0 0 18px -2px rgb(139 92 246 / 0.7);
+      border-color: rgb(196 181 253 / 0.35);
+    }
+  }
+
+  @keyframes pulse-down {
+    0% { top: -30%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  @keyframes scroll-hint {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(100%); }
+  }
 </style>
+
+<script>
+  // Pointer-following ambient light — only for mouse/trackpad users who allow motion
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const glow = hero?.querySelector<HTMLElement>(".hero-glow");
+  const fine = window.matchMedia("(pointer: fine)").matches;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero && glow && fine && !calm) {
+    let frame = 0;
+    hero.addEventListener("pointermove", (e) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = glow.getBoundingClientRect();
+        glow.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        glow.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+</script>

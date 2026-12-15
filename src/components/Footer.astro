@@ -2,43 +2,109 @@
 import LinkedInIcon from "./icons/Linked.astro";
 import GithubIcon from "./icons/Github.astro";
 import MailIcon from "./icons/Mail.astro";
+import DownloadIcon from "./icons/Download.astro";
+import ArrowUp from "./icons/ArrowUp.astro";
+import WRMark from "./WRMark.astro";
+import BackToTop from "./BackToTop.astro";
 import { CONTACT } from "../data/contact";
-import { getLang, useTranslations } from "../i18n/ui";
+import { getLang, homePath, useTranslations } from "../i18n/ui";
 
-const t = useTranslations(getLang(Astro.currentLocale));
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 
 const year = new Date().getFullYear();
 
-const socials = [
+const NAV = [
+  { label: t("nav.home"), target: "top" },
+  { label: t("nav.experience"), target: "experience" },
+  { label: t("nav.projects"), target: "projects" },
+  { label: t("nav.education"), target: "education" },
+  { label: t("nav.skills"), target: "skills" },
+  { label: t("nav.contact"), target: "contact" },
+];
+
+const CONNECT = [
   { name: "LinkedIn", href: CONTACT.linkedin, icon: LinkedInIcon, external: true },
   { name: "GitHub", href: CONTACT.github, icon: GithubIcon, external: true },
   { name: "Email", href: `mailto:${CONTACT.email}`, icon: MailIcon, external: false },
 ];
 ---
 
-<footer class="mt-auto px-4 pb-10">
-  <div
-    class="mx-auto flex max-w-[740px] flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center md:flex-row md:text-left"
-  >
-    <div>
-      <p class="text-sm text-white/70">© {year} William A. Rosado Pérez</p>
-      <p class="mt-1 text-xs text-white/55">{t("footer.builtWith")}</p>
+<footer class="mt-auto pb-10">
+  <div class="wr-container">
+    <hr class="wr-rule" />
+
+    <div class="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href={homePath(lang, "#top")} class="wr-draw inline-flex min-h-11 items-center gap-3 rounded-xl" aria-label="William A. Rosado Pérez — WR">
+          <WRMark id="wr-footer" class="h-7 w-auto" />
+          <span class="text-lg font-semibold tracking-tight text-paper">William A. Rosado Pérez</span>
+        </a>
+        <p class="mt-4 max-w-[40ch] text-sm leading-relaxed text-[var(--wr-muted)]">
+          {t("hero.role.dev")} · {t("hero.role.it")} · {t("hero.role.db")}
+        </p>
+        <p class="mt-1 text-sm text-[var(--wr-faint)]">{t("hero.location")}</p>
+      </div>
+
+      <nav aria-labelledby="footer-nav-title">
+        <h2 id="footer-nav-title" class="text-sm font-semibold text-paper">{t("footer.nav")}</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-1">
+          {
+            NAV.map((item) => (
+              <li>
+                <a
+                  href={homePath(lang, `#${item.target}`)}
+                  class="inline-flex min-h-10 items-center text-sm text-[var(--wr-muted)] transition-colors hover:text-paper"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 id="footer-connect-title" class="text-sm font-semibold text-paper">{t("footer.connect")}</h2>
+        <ul aria-labelledby="footer-connect-title" class="mt-4 flex flex-wrap gap-2">
+          {
+            CONNECT.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  aria-label={s.name}
+                  title={s.name}
+                  {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  class="wr-icon-btn"
+                >
+                  <s.icon class="size-[18px]" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={CONTACT.cv} download="William-Rosado-Resume.pdf" class="wr-btn wr-btn-ghost wr-btn-sm mt-4">
+          <DownloadIcon class="size-4" />
+          {t("cta.downloadCv")}
+        </a>
+      </div>
     </div>
 
-    <nav aria-label={t("a11y.socialLinks")} class="flex items-center gap-2">
-      {
-        socials.map((s) => (
-          <a
-            href={s.href}
-            aria-label={s.name}
-            title={s.name}
-            {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            class="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-white"
-          >
-            <s.icon class="size-[18px]" />
-          </a>
-        ))
-      }
-    </nav>
+    <div class="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
+      <div class="text-[13px] text-[var(--wr-faint)]">
+        <p>© {year} William A. Rosado Pérez</p>
+        <p class="mt-1">{t("footer.builtWith")}</p>
+      </div>
+      <a
+        href={homePath(lang, "#top")}
+        class="group inline-flex min-h-10 items-center gap-2 rounded-full text-sm font-medium text-[var(--wr-muted)] transition-colors hover:text-paper"
+      >
+        {t("a11y.backToTop")}
+        <span class="grid size-8 place-items-center rounded-full border border-[var(--wr-line-hi)] transition-transform duration-300 group-hover:-translate-y-0.5">
+          <ArrowUp class="size-4" />
+        </span>
+      </a>
+    </div>
   </div>
+  <BackToTop />
 </footer>

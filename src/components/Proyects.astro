@@ -23,7 +23,6 @@ import MaximizeIcon from "./icons/Maximize.astro";
 import CloseIcon from "./icons/Close.astro";
 import CheckIcon from "./icons/Check.astro";
 import StarIcon from "./icons/Star.astro";
-import SocialPill from "./SocialPill.astro";
 import { getLang, useTranslations, type Localized } from "../i18n/ui";
 
 const lang = getLang(Astro.currentLocale);
@@ -52,7 +51,13 @@ const TAGS = {
 type Tag = (typeof TAGS)[keyof typeof TAGS];
 
 interface Project {
+  /** Anchor id, so other sections can link straight to the project */
+  id?: string;
   title: string;
+  /** Order among featured case studies (1 = first) */
+  rank?: number;
+  /** Text shown in the window frame above the screenshot (e.g. the production domain) */
+  frameLabel?: string;
   category: Localized;
   description: Localized;
   /** Public repository URL — omit for private repositories */
@@ -72,6 +77,8 @@ interface Project {
   height: number;
   tags: Tag[];
   features?: Localized<string[]>;
+  /** What the project covers end to end, shown as a capability grid */
+  capabilities?: Localized<string[]>;
   featured?: boolean;
   /** Optional project status badge (e.g. not yet deployed) */
   status?: Localized;
@@ -83,7 +90,10 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    id: "puppywill-ai-clipper",
     title: "Puppywill AI Clipper",
+    rank: 2,
+    frameLabel: "Puppywill AI Clipper — Windows",
     category: {
       en: "Windows Desktop App · Video Analysis",
       es: "App de escritorio para Windows · Análisis de video",
@@ -119,7 +129,10 @@ const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    id: "service-billing-system",
     title: "Service Billing System",
+    rank: 1,
+    frameLabel: "services.sbdapp.online",
     category: {
       en: "Full-Stack Web Application · SQL Server",
       es: "Aplicación web Full-Stack · SQL Server",
@@ -157,9 +170,36 @@ const PROJECTS: Project[] = [
         "Acceso por roles (Admin, Project Manager, Technician) con autenticación y controles administrativos",
       ],
     },
+    capabilities: {
+      en: [
+        "Front-end",
+        "Back-end",
+        "SQL Server",
+        "Authentication",
+        "Role-based access",
+        "Service billing",
+        "PDF invoices",
+        "Reporting",
+        "Excel exports",
+        "Production deployment",
+      ],
+      es: [
+        "Front-end",
+        "Back-end",
+        "SQL Server",
+        "Autenticación",
+        "Acceso por roles",
+        "Facturación de servicios",
+        "Facturas en PDF",
+        "Reportes",
+        "Exportación a Excel",
+        "Despliegue en producción",
+      ],
+    },
     featured: true,
   },
   {
+    id: "help-desk-ticket-system",
     title: "Help Desk Ticket System",
     category: { en: "Full-Stack Web App", es: "App web full-stack" },
     description: {
@@ -173,6 +213,7 @@ const PROJECTS: Project[] = [
     tags: [TAGS.Html, TAGS.Css, TAGS.JavaScript, TAGS.Node, TAGS.Express, TAGS.Sql],
   },
   {
+    id: "ventagaming",
     title: "VentaGaming",
     category: { en: "Desktop App · Database", es: "App de escritorio · Base de datos" },
     description: {
@@ -186,6 +227,7 @@ const PROJECTS: Project[] = [
     tags: [TAGS.VisualBasic, TAGS.MySql, TAGS.Xampp],
   },
   {
+    id: "chills-restaurant",
     title: "Chill's Restaurant",
     category: { en: "Web App · Team Project", es: "App web · Proyecto en equipo" },
     description: {
@@ -200,160 +242,256 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const featured = PROJECTS.filter((p) => p.featured);
+const featured = PROJECTS.filter((p) => p.featured).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
 const others = PROJECTS.filter((p) => !p.featured);
+
+const altOf = (p: Project) => p.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${p.title}`;
 ---
 
-<div class="grid gap-8">
+<div class="grid gap-10 md:gap-14">
   {
-    featured.map((project) => (
-      <article
-        data-reveal
-        class="group relative overflow-hidden rounded-3xl border border-violet-400/30 bg-gradient-to-b from-violet-500/[0.09] to-white/[0.02] p-4 shadow-2xl shadow-violet-950/30 md:p-6"
-      >
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-violet-500/20 blur-3xl"
-        />
-
-        <button
-          type="button"
-          data-lightbox={project.image}
-          data-alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
-          aria-label={`${t("a11y.enlargeScreenshot")} ${project.title}`}
-          class="relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 bg-black/30 shadow-xl shadow-black/40"
+    featured.map((project, i) => {
+      const mirrored = i % 2 === 1;
+      const live = project.statusTone === "live";
+      // Very wide screenshots read better stacked: full-width frame, story below
+      const wide = project.width / project.height > 1.8;
+      return (
+        <article
+          id={project.id}
+          data-reveal
+          class:list={[
+            "case relative scroll-mt-28 overflow-hidden rounded-stage border p-3 sm:p-4 lg:p-5",
+            live ? "case-live border-violet-300/25" : "border-[var(--wr-line-hi)]",
+          ]}
+          aria-labelledby={`${project.id}-title`}
         >
-          <img
-            src={project.image}
-            alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
-            width={project.width}
-            height={project.height}
-            loading="lazy"
-            decoding="async"
-            class="h-auto w-full transition duration-500 group-hover:scale-[1.015]"
-          />
-          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs text-white/90 backdrop-blur transition md:opacity-0 md:group-hover:opacity-100">
-            <MaximizeIcon class="size-3.5" /> {t("projects.viewFullSize")}
-          </span>
-        </button>
+          <div aria-hidden="true" class="case-light" />
 
-        <div class="relative mt-6 md:mt-8">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-violet-300/40 bg-violet-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-violet-100">
-              <StarIcon class="size-3.5" /> {t("projects.featured")}
-            </span>
-            {project.status &&
-              (project.statusTone === "live" ? (
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-100">
-                  <span aria-hidden="true" class="relative flex size-1.5">
-                    <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300 opacity-75 motion-reduce:hidden" />
-                    <span class="relative inline-flex size-1.5 rounded-full bg-emerald-300" />
+          <div class="relative grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+            <!-- Visual: screenshot in a window frame -->
+            <div class:list={[wide ? "lg:col-span-12" : "lg:col-span-7", mirrored && !wide && "lg:order-2"]}>
+              <div class="frame overflow-hidden rounded-[18px] border border-white/10 bg-[#0a0912] shadow-2xl shadow-black/60">
+                <div class="flex h-9 items-center gap-3 border-b border-white/[0.07] bg-white/[0.03] px-3.5">
+                  <span aria-hidden="true" class="flex gap-1.5">
+                    <span class="size-2.5 rounded-full bg-white/15" />
+                    <span class="size-2.5 rounded-full bg-white/15" />
+                    <span class="size-2.5 rounded-full bg-white/15" />
                   </span>
-                  {project.status[lang]}
+                  <span class="flex min-w-0 flex-1 items-center justify-center gap-1.5 truncate rounded-md bg-black/30 px-3 py-1 text-xs font-medium text-[var(--wr-faint)]">
+                    {project.production && (
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3 shrink-0 text-emerald-300/80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="11" width="14" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      </svg>
+                    )}
+                    <span class="truncate">{project.frameLabel ?? project.title}</span>
+                  </span>
+                  <span aria-hidden="true" class="w-[46px]" />
+                </div>
+                <button
+                  type="button"
+                  data-lightbox={project.image}
+                  data-alt={altOf(project)}
+                  aria-label={`${t("projects.viewFullSize")}: ${project.title}`}
+                  class="shot group/shot relative block w-full cursor-zoom-in"
+                >
+                  <img
+                    src={project.image}
+                    alt={altOf(project)}
+                    width={project.width}
+                    height={project.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-auto w-full transition duration-700 ease-wr group-hover/shot:scale-[1.012]"
+                  />
+                  <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/70 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur transition duration-300 md:translate-y-1 md:opacity-0 md:group-hover/shot:translate-y-0 md:group-hover/shot:opacity-100 md:group-focus-visible/shot:translate-y-0 md:group-focus-visible/shot:opacity-100">
+                    <MaximizeIcon class="size-3.5" /> {t("projects.viewFullSize")}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Story -->
+            <div
+              class:list={[
+                "px-2 pb-2 sm:px-3",
+                wide
+                  ? "lg:col-span-12 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-2 lg:pt-2"
+                  : ["lg:col-span-5 lg:px-0 lg:pb-0", mirrored ? "lg:order-1 lg:pl-4" : "lg:pr-4"],
+              ]}
+            >
+              <div class:list={[wide && "lg:col-span-5"]}>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-violet-300/30 bg-violet-500/[0.12] px-3 py-1 text-[13px] font-semibold text-violet-100">
+                  <StarIcon class="size-3.5" /> {t("projects.featured")}
                 </span>
-              ) : (
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-100">
-                  <span aria-hidden="true" class="size-1.5 rounded-full bg-amber-300" />
-                  {project.status[lang]}
-                </span>
-              ))}
-            <span class="text-sm text-white/60">{project.category[lang]}</span>
+                {project.status &&
+                  (live ? (
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1 text-[13px] font-semibold text-emerald-100">
+                      <span aria-hidden="true" class="relative flex size-1.5">
+                        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300 opacity-75 motion-reduce:hidden" />
+                        <span class="relative inline-flex size-1.5 rounded-full bg-emerald-300" />
+                      </span>
+                      {project.status[lang]}
+                    </span>
+                  ) : (
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-100">
+                      <span aria-hidden="true" class="size-1.5 rounded-full bg-amber-300" />
+                      {project.status[lang]}
+                    </span>
+                  ))}
+              </div>
+
+              <p class="mt-5 text-sm font-medium text-lilac">{project.category[lang]}</p>
+              <h3 id={`${project.id}-title`} class="mt-1.5 text-balance text-[2rem] font-bold leading-[1.05] tracking-[-0.035em] text-paper sm:text-[2.5rem]">
+                {project.title}
+              </h3>
+              </div>
+              <div class:list={[wide && "lg:col-span-7 lg:pt-2"]}>
+              <p class:list={["text-pretty text-base leading-relaxed text-[var(--wr-muted)] md:text-[1.0625rem]", wide ? "mt-4 lg:mt-0" : "mt-4"]}>{project.description[lang]}</p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                {project.production && (
+                  <a href={project.production} target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-primary">
+                    <ExternalLinkIcon class="size-[18px]" />
+                    {t("projects.viewProduction")}
+                  </a>
+                )}
+                {project.download && (
+                  <a href={project.download} target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-primary">
+                    <WindowsIcon class="size-[18px]" />
+                    {t("projects.download")}
+                  </a>
+                )}
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-ghost">
+                    <GithubIcon class="size-[18px]" />
+                    {project.githubLabel === "viewOnGithub" ? t("projects.viewOnGithub") : t("projects.viewCode")}
+                  </a>
+                )}
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-ghost">
+                    <ExternalLinkIcon class="size-[18px]" />
+                    {t("projects.liveDemo")}
+                  </a>
+                )}
+              </div>
+
+              {(project.privateRepo || project.production) && (
+                <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-[var(--wr-faint)]">
+                  {project.privateRepo && (
+                    <li class="inline-flex items-center gap-1.5">
+                      <GithubIcon class="size-3.5" />
+                      {t("projects.privateRepo")}
+                    </li>
+                  )}
+                  {project.production && (
+                    <li class="inline-flex items-center gap-1.5">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="11" width="14" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                      </svg>
+                      {t("projects.authorizedOnly")}
+                    </li>
+                  )}
+                </ul>
+              )}
+              </div>
+            </div>
           </div>
 
-          <h3 class="mt-3 bg-gradient-to-r from-white via-white to-violet-200 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
-            {project.title}
-          </h3>
-          <p class="mt-3 text-pretty text-base leading-7 text-white/80 md:text-lg">{project.description[lang]}</p>
+          <!-- Details: capabilities, features, stack -->
+          <div
+            class:list={[
+              "relative mt-6 grid gap-8 border-t border-white/[0.07] px-2 pb-2 pt-7 sm:px-3 lg:mt-8 lg:gap-10 lg:px-2",
+              project.capabilities ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]" : "",
+            ]}
+          >
+            {project.capabilities && (
+              <div>
+                <h4 class="text-sm font-semibold text-paper">{t("projects.capabilities")}</h4>
+                <ul class="mt-4 grid grid-cols-2 gap-2">
+                  {project.capabilities[lang].map((cap) => (
+                    <li class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-black/20 px-3 py-2.5 text-sm font-medium text-paper">
+                      <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-lilac shadow-[0_0_8px_rgb(167_139_250)]" />
+                      {cap}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-          {project.features && (
-            <ul class="mt-6 grid gap-3 md:grid-cols-2" aria-label={t("a11y.keyFeatures")}>
-              {project.features[lang].map((feature) => (
-                <li class="flex gap-x-3 rounded-xl border border-white/10 bg-black/20 p-3 text-sm leading-6 text-white/80">
-                  <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet-500/20 text-violet-300">
-                    <CheckIcon class="size-3.5" />
-                  </span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          )}
+            <div class="grid content-start gap-8">
+              {project.features && (
+                <div>
+                  <h4 class="text-sm font-semibold text-paper">{t("a11y.keyFeatures")}</h4>
+                  <ul class:list={["mt-4 grid gap-3", !project.capabilities && "md:grid-cols-2 md:gap-x-8"]}>
+                    {project.features[lang].map((feature) => (
+                      <li class="flex gap-x-3 text-[15px] leading-relaxed text-[var(--wr-muted)]">
+                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet-500/20 text-violet-200">
+                          <CheckIcon class="size-3.5" />
+                        </span>
+                        <span class="text-pretty">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-          <ul class="mt-6 flex flex-wrap gap-2" aria-label={t("a11y.technologies")}>
-            {project.tags.map((tag) => (
-              <li class={`inline-flex items-center gap-x-2 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${tag.class}`}>
-                <tag.icon class="size-4" />
-                {tag.name}
-              </li>
-            ))}
-          </ul>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            {project.download && (
-              <SocialPill href={project.download} variant="primary">
-                <WindowsIcon class="size-4 md:size-5" />
-                {t("projects.download")}
-              </SocialPill>
-            )}
-            {project.production && (
-              <SocialPill href={project.production} variant="primary">
-                <ExternalLinkIcon class="size-4 md:size-5" />
-                {t("projects.viewProduction")}
-              </SocialPill>
-            )}
-            {project.github && (
-              <SocialPill href={project.github}>
-                <GithubIcon class="size-4 md:size-5" />
-                {project.githubLabel === "viewOnGithub" ? t("projects.viewOnGithub") : t("projects.viewCode")}
-              </SocialPill>
-            )}
-            {project.privateRepo && (
-              <span class="inline-flex items-center gap-x-1.5 self-center text-xs text-white/50">
-                <GithubIcon class="size-3.5" />
-                {t("projects.privateRepo")}
-              </span>
-            )}
-            {project.demo && (
-              <SocialPill href={project.demo}>
-                <ExternalLinkIcon class="size-4 md:size-5" />
-                {t("projects.liveDemo")}
-              </SocialPill>
-            )}
+              <div>
+                <h4 class="text-sm font-semibold text-paper">{t("projects.builtWith")}</h4>
+                <ul class="mt-4 flex flex-wrap gap-2" aria-label={t("a11y.technologies")}>
+                  {project.tags.map((tag) => (
+                    <li class={`inline-flex items-center gap-x-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ring-1 ${tag.class}`}>
+                      <tag.icon class="size-4" />
+                      {tag.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
-    ))
+        </article>
+      );
+    })
   }
+</div>
 
+<h3 class="mb-6 mt-16 text-2xl font-bold tracking-tight text-paper md:mt-20" data-reveal>{t("projects.more")}</h3>
+
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
   {
-    others.map((project) => (
+    others.map((project, i) => (
       <article
+        id={project.id}
         data-reveal
-        class="group grid gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 shadow-xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:bg-white/[0.05] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-center md:gap-6 md:p-5"
+        style={`--reveal-delay:${i * 80}ms`}
+        class="wr-card group flex scroll-mt-28 flex-col overflow-hidden hover:-translate-y-1"
       >
         <button
           type="button"
           data-lightbox={project.image}
-          data-alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
+          data-alt={altOf(project)}
           aria-label={`${t("a11y.enlargeScreenshot")} ${project.title}`}
-          class="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-black/30"
+          class="relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden border-b border-white/[0.07] bg-black/30"
         >
           <img
             src={project.image}
-            alt={project.imageAlt?.[lang] ?? `${t("a11y.screenshotOf")} ${project.title}`}
+            alt={altOf(project)}
             width={project.width}
             height={project.height}
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+            class="absolute inset-0 h-full w-full object-cover object-top transition duration-700 ease-wr group-hover:scale-[1.035]"
           />
         </button>
 
-        <div>
-          <p class="text-xs font-medium uppercase tracking-wider text-violet-300/90">{project.category[lang]}</p>
-          <h3 class="mt-1.5 text-2xl font-semibold text-white">{project.title}</h3>
-          <p class="mt-2 text-pretty text-[15px] leading-7 text-white/75">{project.description[lang]}</p>
+        <div class="flex flex-1 flex-col p-5 sm:p-6">
+          <p class="text-sm font-medium text-lilac">{project.category[lang]}</p>
+          <h4 class="mt-1.5 text-xl font-semibold tracking-tight text-paper">{project.title}</h4>
+          <p class="mt-3 text-pretty text-[15px] leading-relaxed text-[var(--wr-muted)]">{project.description[lang]}</p>
 
-          <ul class="mt-4 flex flex-wrap gap-2" aria-label={t("a11y.technologies")}>
+          <ul class="mt-5 flex flex-wrap gap-1.5" aria-label={t("a11y.technologies")}>
             {project.tags.map((tag) => (
               <li class={`inline-flex items-center gap-x-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${tag.class}`}>
                 <tag.icon class="size-3.5" />
@@ -362,18 +500,18 @@ const others = PROJECTS.filter((p) => !p.featured);
             ))}
           </ul>
 
-          <div class="mt-5 flex flex-wrap gap-3">
+          <div class="mt-auto flex flex-wrap gap-3 pt-6">
             {project.github && (
-              <SocialPill href={project.github}>
-                <GithubIcon class="size-4 md:size-5" />
+              <a href={project.github} target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-ghost wr-btn-sm">
+                <GithubIcon class="size-4" />
                 {t("projects.viewCode")}
-              </SocialPill>
+              </a>
             )}
             {project.demo && (
-              <SocialPill href={project.demo}>
-                <ExternalLinkIcon class="size-4 md:size-5" />
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" class="wr-btn wr-btn-ghost wr-btn-sm">
+                <ExternalLinkIcon class="size-4" />
                 {t("projects.liveDemo")}
-              </SocialPill>
+              </a>
             )}
           </div>
         </div>
@@ -382,41 +520,117 @@ const others = PROJECTS.filter((p) => !p.featured);
   }
 </div>
 
-<p class="mt-8 text-center text-sm text-white/60" data-reveal>
+<p class="mt-10 text-center text-sm text-[var(--wr-faint)]" data-reveal>
   {t("projects.moreOn")}
   <a
     href="https://github.com/Puppywill"
     target="_blank"
     rel="noopener noreferrer"
-    class="inline-block py-2 font-medium text-violet-300 underline-offset-4 hover:text-violet-200 hover:underline">GitHub ↗</a
+    class="inline-block py-2 font-medium text-lilac underline-offset-4 hover:text-white hover:underline">GitHub ↗</a
   >
 </p>
+
+<style>
+  .case {
+    background:
+      radial-gradient(90% 60% at 0% 0%, rgb(139 92 246 / 0.1), transparent 60%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+    box-shadow: var(--wr-shadow-lg);
+  }
+
+  /* The production case study gets a quiet halo of light */
+  .case-live::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(196 181 253 / 0.6), transparent 35%, transparent 65%, rgb(52 211 153 / 0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .case-light {
+    position: absolute;
+    right: -10%;
+    top: -30%;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(closest-side, rgb(139 92 246 / 0.16), transparent);
+    pointer-events: none;
+  }
+
+  .frame {
+    transition: transform var(--wr-slow) var(--wr-ease), box-shadow var(--wr-slow) var(--wr-ease);
+  }
+
+  .case:hover .frame {
+    transform: translateY(-3px);
+  }
+</style>
 
 <dialog
   id="lightbox"
   aria-label={t("a11y.projectScreenshot")}
-  class="m-auto max-h-[92vh] w-[min(1200px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+  class="lightbox m-auto max-h-[94vh] w-[min(1280px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-[rgb(5_4_10/0.86)] backdrop:backdrop-blur-md"
 >
-  <img id="lightbox-img" src="" alt="" class="max-h-[88vh] w-full rounded-xl border border-white/10 object-contain shadow-2xl" />
+  <figure>
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-h-[84vh] w-full rounded-2xl border border-white/10 bg-[var(--wr-night)] object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]"
+    />
+    <figcaption id="lightbox-caption" class="mt-3 text-center text-sm text-[var(--wr-muted)]"></figcaption>
+  </figure>
   <button
     type="button"
     id="lightbox-close"
     aria-label={t("a11y.close")}
-    class="absolute right-2 top-2 grid size-11 place-items-center rounded-full border border-white/15 bg-zinc-900/90 text-white hover:bg-violet-600 sm:-right-3 sm:top-0 sm:size-10 sm:translate-x-full"
+    class="absolute right-2 top-2 grid size-11 place-items-center rounded-full border border-white/15 bg-[var(--wr-night)]/90 text-white transition-colors hover:border-violet-300/50 hover:bg-violet-600 sm:-right-3 sm:top-0 sm:translate-x-full"
   >
     <CloseIcon class="size-5" />
   </button>
 </dialog>
 
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] {
+      animation: lightbox-in 360ms var(--wr-ease);
+    }
+
+    .lightbox[open]::backdrop {
+      animation: backdrop-in 360ms var(--wr-ease);
+    }
+  }
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
 <script>
   const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
   const img = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  const caption = document.getElementById("lightbox-caption");
 
   if (dialog && img && typeof dialog.showModal === "function") {
     document.querySelectorAll<HTMLButtonElement>("[data-lightbox]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         img.src = trigger.dataset.lightbox ?? "";
         img.alt = trigger.dataset.alt ?? "";
+        if (caption) caption.textContent = trigger.dataset.alt ?? "";
         dialog.showModal();
       });
     });

@@ -1,0 +1,286 @@
+/*
+  WR design system
+  ----------------
+  One source for the tokens every component uses: color, type, depth, shape and motion.
+  Components reach them through Tailwind (see tailwind.config.mjs) or var(--…) directly.
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* Color — deep black with a violet undertone, one violet accent, green only for "live" */
+  --wr-void: #08070d;
+  --wr-night: #0f0d18;
+  --wr-surface: rgb(255 255 255 / 0.028);
+  --wr-surface-hi: rgb(255 255 255 / 0.05);
+  --wr-line: rgb(196 181 253 / 0.1);
+  --wr-line-hi: rgb(196 181 253 / 0.24);
+  --wr-violet: #8b5cf6;
+  --wr-violet-deep: #6d28d9;
+  --wr-lilac: #c4b5fd;
+  --wr-paper: #f4f2fa;
+  --wr-muted: rgb(244 242 250 / 0.72);
+  --wr-faint: rgb(244 242 250 / 0.58);
+  --wr-live: #34d399;
+
+  /* Depth */
+  --wr-shadow-sm: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --wr-shadow-lg: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 40px 80px -40px rgb(0 0 0 / 0.85),
+    0 24px 60px -30px rgb(76 29 149 / 0.45);
+  --wr-glow: 0 0 0 1px rgb(167 139 250 / 0.35), 0 10px 30px -10px rgb(139 92 246 / 0.6);
+
+  /* Shape — radius follows hierarchy: chips < controls < cards < stages */
+  --wr-r-chip: 8px;
+  --wr-r-control: 999px;
+  --wr-r-card: 20px;
+  --wr-r-stage: 28px;
+
+  /* Layout */
+  --wr-max: 1160px;
+  --wr-gutter: clamp(1rem, 4vw, 2rem);
+  --wr-section: clamp(5.5rem, 11vw, 9rem);
+
+  /* Motion */
+  --wr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wr-fast: 160ms;
+  --wr-base: 320ms;
+  --wr-slow: 700ms;
+}
+
+html {
+  background: var(--wr-void);
+  scroll-padding-top: 96px;
+  /* Decorative light never creates sideways scrolling */
+  overflow-x: clip;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--wr-void);
+  color: var(--wr-paper);
+  overflow-x: clip;
+}
+
+/* Ambient light + a faint blueprint grid, fading out below the hero */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(1100px, 140vh);
+  background:
+    radial-gradient(60% 55% at 70% 0%, rgb(124 58 237 / 0.22), transparent 70%),
+    radial-gradient(40% 40% at 10% 10%, rgb(99 102 241 / 0.1), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(1100px, 140vh);
+  background-image:
+    linear-gradient(to right, rgb(196 181 253 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(196 181 253 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 60% 20%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(70% 60% at 60% 20%, #000 20%, transparent 75%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wr-lilac);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Shared building blocks ---------- */
+
+.wr-container {
+  width: 100%;
+  max-width: var(--wr-max);
+  margin-inline: auto;
+  padding-inline: var(--wr-gutter);
+}
+
+/* Glass surface: subtle, never frosted to the point of hurting legibility */
+.wr-glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015));
+  border: 1px solid var(--wr-line);
+  box-shadow: var(--wr-shadow-sm);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.wr-card {
+  background: var(--wr-surface);
+  border: 1px solid var(--wr-line);
+  border-radius: var(--wr-r-card);
+  transition:
+    border-color var(--wr-base) var(--wr-ease),
+    background-color var(--wr-base) var(--wr-ease),
+    transform var(--wr-base) var(--wr-ease);
+}
+
+.wr-card:hover {
+  border-color: var(--wr-line-hi);
+  background: var(--wr-surface-hi);
+}
+
+/* Hairline with light at the center: used as a section divider */
+.wr-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--wr-line-hi), transparent);
+}
+
+/* ---------- Buttons ---------- */
+
+.wr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--wr-r-control);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform var(--wr-fast) var(--wr-ease),
+    background-color var(--wr-base) var(--wr-ease),
+    border-color var(--wr-base) var(--wr-ease),
+    box-shadow var(--wr-base) var(--wr-ease),
+    color var(--wr-base) var(--wr-ease);
+}
+
+.wr-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.wr-btn-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #9a6bff, var(--wr-violet-deep));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.25) inset,
+    0 10px 28px -12px rgb(139 92 246 / 0.85);
+}
+
+.wr-btn-primary:hover {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.3) inset,
+    0 14px 34px -10px rgb(139 92 246 / 0.95);
+  transform: translateY(-1px);
+}
+
+.wr-btn-ghost {
+  color: var(--wr-paper);
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid var(--wr-line-hi);
+}
+
+.wr-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(196 181 253 / 0.45);
+  transform: translateY(-1px);
+}
+
+.wr-btn-sm {
+  min-height: 40px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.875rem;
+}
+
+.wr-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--wr-r-control);
+  color: var(--wr-muted);
+  border: 1px solid var(--wr-line);
+  background: rgb(255 255 255 / 0.03);
+  transition:
+    color var(--wr-base) var(--wr-ease),
+    border-color var(--wr-base) var(--wr-ease),
+    background-color var(--wr-base) var(--wr-ease),
+    transform var(--wr-fast) var(--wr-ease);
+}
+
+.wr-icon-btn:hover {
+  color: #fff;
+  border-color: rgb(196 181 253 / 0.45);
+  background: rgb(139 92 246 / 0.14);
+  transform: translateY(-1px);
+}
+
+/* ---------- WR signature: the monogram draws itself in one stroke ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .wr-draw .wr-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .wr-draw-in .wr-path {
+    animation: wr-draw 1.1s var(--wr-ease) 0.15s both;
+  }
+
+  .wr-draw:hover .wr-path,
+  .wr-draw:focus-visible .wr-path {
+    animation: wr-draw 0.9s var(--wr-ease) both;
+  }
+}
+
+@keyframes wr-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Scroll reveal (content stays visible without JS) ---------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--wr-slow) var(--wr-ease),
+    transform var(--wr-slow) var(--wr-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -7,72 +7,122 @@ import CopyIcon from "./icons/Copy.astro";
 import CheckIcon from "./icons/Check.astro";
 import SendIcon from "./icons/Send.astro";
 import MapPinIcon from "./icons/MapPin.astro";
-import SocialPill from "./SocialPill.astro";
+import ExternalLinkIcon from "./icons/ExternalLink.astro";
+import WRMark from "./WRMark.astro";
 import { CONTACT } from "../data/contact";
 import { getLang, useTranslations } from "../i18n/ui";
 
 const t = useTranslations(getLang(Astro.currentLocale));
+
+const LINKS = [
+  { name: "LinkedIn", href: CONTACT.linkedin, display: "in/william-a-rosado-pérez", icon: LinkedInIcon },
+  { name: "GitHub", href: CONTACT.github, display: "github.com/Puppywill", icon: GithubIcon },
+  { name: t("contact.portfolio"), href: CONTACT.portfolio, display: "wrosado-portafolio.vercel.app", icon: WRMark },
+];
 ---
 
-<div
-  data-reveal
-  class="relative overflow-hidden rounded-3xl border border-violet-400/25 bg-gradient-to-br from-violet-600/20 via-purple-500/10 to-transparent px-4 py-8 text-center shadow-2xl shadow-violet-950/30 sm:p-6 md:p-10"
->
-  <div aria-hidden="true" class="pointer-events-none absolute -left-20 -top-20 size-64 rounded-full bg-violet-500/20 blur-3xl"></div>
+<div data-reveal class="contact relative overflow-hidden rounded-stage border border-violet-300/20 p-6 sm:p-10 lg:p-14">
+  <div aria-hidden="true" class="contact-light"></div>
+  <WRMark id="wr-contact" class="pointer-events-none absolute -bottom-10 -right-6 h-56 w-auto opacity-[0.07] sm:h-72" />
 
-  <div class="relative">
-    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">{t("contact.eyebrow")}</p>
-    <h2 id="contact-title" class="mt-2 text-3xl font-bold text-white md:text-4xl">{t("contact.title")}</h2>
-    <p class="mx-auto mt-3 max-w-[52ch] text-pretty text-white/75">
-      {t("contact.text")}
-    </p>
-
-    <p class="mt-3 inline-flex items-center gap-1.5 text-sm text-white/60">
-      <MapPinIcon class="size-4" /> {t("contact.based")}
-    </p>
-
-    <!-- Email with copy button: works even when no mail app is configured -->
-    <div class="mx-auto mt-6 flex w-full max-w-md items-center gap-2 rounded-full border border-white/10 bg-black/30 p-1.5 pl-4">
-      <MailIcon class="hidden size-4 shrink-0 text-violet-300 sm:block" />
-      <a href={`mailto:${CONTACT.email}`} class="min-w-0 flex-1 truncate py-2 text-left text-sm text-white hover:text-violet-200 sm:text-base">
-        {CONTACT.email}
-      </a>
-      <button
-        type="button"
-        id="copy-email"
-        data-email={CONTACT.email}
-        data-label-copy={t("contact.copy")}
-        data-label-copied={t("contact.copied")}
-        data-status={t("a11y.emailCopied")}
-        class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2.5 text-sm font-medium text-white transition hover:bg-white/20 sm:py-2"
-      >
-        <span data-icon="copy"><CopyIcon class="size-4" /></span>
-        <span data-icon="check" hidden><CheckIcon class="size-4 text-emerald-300" /></span>
-        <span data-label>{t("contact.copy")}</span>
-      </button>
+  <div class="relative grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+    <div>
+      <h2 id="contact-title" class="text-balance text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-paper sm:text-6xl lg:text-[4.25rem]">
+        {t("contact.title")}
+      </h2>
+      <p class="mt-6 max-w-[50ch] text-pretty text-lg leading-relaxed text-[var(--wr-muted)]">
+        {t("contact.text")}
+      </p>
+      <p class="mt-5 inline-flex items-center gap-1.5 text-sm text-[var(--wr-faint)]">
+        <MapPinIcon class="size-4" />
+        {t("contact.based")}
+      </p>
     </div>
-    <p id="copy-status" class="sr-only" aria-live="polite"></p>
 
-    <div class="mt-6 flex flex-wrap justify-center gap-3">
-      <SocialPill href={`mailto:${CONTACT.email}`} variant="primary">
-        <SendIcon class="size-4 md:size-5" />
-        {t("contact.send")}
-      </SocialPill>
-      <SocialPill href={CONTACT.linkedin}>
-        <LinkedInIcon class="size-4 md:size-5" />
-        LinkedIn
-      </SocialPill>
-      <SocialPill href={CONTACT.github}>
-        <GithubIcon class="size-4 md:size-5" />
-        GitHub
-      </SocialPill>
-      <SocialPill href={CONTACT.cv} download="William-Rosado-Resume.pdf">
-        <DownloadIcon class="size-4 md:size-5" />
-        {t("cta.downloadCv")}
-      </SocialPill>
+    <div class="wr-glass rounded-[24px] p-4 sm:p-6">
+      <p id="email-label" class="px-1 text-sm font-medium text-[var(--wr-muted)]">{t("contact.emailLabel")}</p>
+      <!-- Email with copy button: works even when no mail app is configured -->
+      <div class="mt-2 flex w-full items-center gap-2 rounded-full border border-[var(--wr-line-hi)] bg-black/35 p-1.5 pl-4">
+        <MailIcon class="hidden size-4 shrink-0 text-lilac sm:block" />
+        <a
+          href={`mailto:${CONTACT.email}`}
+          aria-describedby="email-label"
+          class="min-w-0 flex-1 truncate py-2 text-left text-[15px] font-medium text-paper hover:text-lilac sm:text-base"
+        >
+          {CONTACT.email}
+        </a>
+        <button
+          type="button"
+          id="copy-email"
+          data-email={CONTACT.email}
+          data-label-copy={t("contact.copy")}
+          data-label-copied={t("contact.copied")}
+          data-status={t("a11y.emailCopied")}
+          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+        >
+          <span data-icon="copy"><CopyIcon class="size-4" /></span>
+          <span data-icon="check" hidden><CheckIcon class="size-4 text-emerald-300" /></span>
+          <span data-label>{t("contact.copy")}</span>
+        </button>
+      </div>
+      <p id="copy-status" class="sr-only" aria-live="polite"></p>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <a href={`mailto:${CONTACT.email}`} class="wr-btn wr-btn-primary w-full">
+          <SendIcon class="size-[18px]" />
+          {t("contact.send")}
+        </a>
+        <a href={CONTACT.cv} download="William-Rosado-Resume.pdf" class="wr-btn wr-btn-ghost w-full">
+          <DownloadIcon class="size-[18px]" />
+          {t("cta.downloadCv")}
+        </a>
+      </div>
+
+      <h3 class="mt-7 px-1 text-sm font-medium text-[var(--wr-muted)]">{t("contact.elsewhere")}</h3>
+      <ul class="mt-2 divide-y divide-white/[0.07] rounded-2xl border border-[var(--wr-line)] bg-black/20">
+        {
+          LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex min-h-[52px] items-center gap-3 px-4 py-2.5 transition-colors hover:bg-white/[0.04]"
+              >
+                <link.icon class="size-[18px] shrink-0 text-lilac" />
+                <span class="text-sm font-semibold text-paper">{link.name}</span>
+                <span class="ml-auto truncate text-xs text-[var(--wr-faint)]">{link.display}</span>
+                <ExternalLinkIcon class="size-3.5 shrink-0 text-[var(--wr-faint)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </div>
+
+<style>
+  .contact {
+    background:
+      radial-gradient(70% 90% at 0% 100%, rgb(109 40 217 / 0.28), transparent 65%),
+      radial-gradient(50% 60% at 100% 0%, rgb(139 92 246 / 0.14), transparent 70%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.01));
+    box-shadow: var(--wr-shadow-lg);
+  }
+
+  .contact-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(196 181 253 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(196 181 253 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(60% 70% at 15% 85%, #000, transparent 70%);
+    -webkit-mask-image: radial-gradient(60% 70% at 15% 85%, #000, transparent 70%);
+  }
+</style>
 
 <script>
   const button = document.getElementById("copy-email");

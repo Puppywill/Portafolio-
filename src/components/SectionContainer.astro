@@ -8,6 +8,6 @@ interface Props {
 const { class: className, id, labelledby } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={labelledby} class:list={["mx-auto w-full max-w-[740px] pb-24 md:pb-28", className]}>
+<section id={id} aria-labelledby={labelledby} class:list={["wr-container relative pb-[var(--wr-section)]", className]}>
   <slot />
 </section>

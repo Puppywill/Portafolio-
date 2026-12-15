@@ -21,9 +21,9 @@ export function homePath(lang: Lang, hash = ""): string {
 
 export const ui = {
   en: {
-    "meta.title": "William A. Rosado Pérez — Software Developer & IT Support",
+    "meta.title": "William A. Rosado Pérez — Software Developer, IT Support & Database Support",
     "meta.description":
-      "Software Developer and IT Support professional from Bayamón, Puerto Rico with a B.S. in Computer Science. Explore projects in Python, JavaScript, and SQL Server, including Puppywill AI Clipper.",
+      "Software developer and IT & database support professional in Bayamón, PR. Full-stack apps with Node.js and SQL Server, one of them live in production.",
     "meta.ogLocale": "en_US",
     "meta.ogImageAlt": "William A. Rosado Pérez — Software Developer portfolio",
 
@@ -49,13 +49,30 @@ export const ui = {
     "nav.projects": "Projects",
     "nav.skills": "Skills",
     "nav.contact": "Contact",
+    "nav.education": "Education",
+    "nav.menu": "Menu",
+
+    "a11y.openMenu": "Open menu",
+    "a11y.closeMenu": "Close menu",
+    "a11y.roles": "Roles",
+    "a11y.stackDiagram": "Diagram of the layers I work across, from interface to database and support",
 
     "hero.available": "Available To Work",
     "hero.location": "Bayamón, Puerto Rico",
-    "hero.greeting": "Hi, I'm William A. Rosado Pérez",
-    "hero.role": "Software Developer & IT Support",
+    "hero.greeting": "Hi, I'm",
+    "hero.role.dev": "Software Developer",
+    "hero.role.it": "IT Support",
+    "hero.role.db": "Database Support",
     "hero.bio":
-      "I build desktop and web applications with Python, JavaScript, and SQL Server, and I currently provide help desk and database support at Solutions by Design. B.S. in Computer Science from the Inter American University of Puerto Rico (2020–2024).",
+      "I build full-stack web and desktop applications with JavaScript, Node.js, Python, and SQL Server, including an enterprise service billing system that now runs in production. Day to day, I provide help desk and database support at Solutions by Design.",
+    "hero.scroll": "Explore",
+    "hero.schema.title": "One stack, end to end",
+    "hero.schema.interface": "Interface",
+    "hero.schema.server": "Server",
+    "hero.schema.data": "Database",
+    "hero.schema.support": "Support",
+    "hero.schema.supportItems": "Help Desk, Networking, Windows",
+    "hero.schema.live": "Live in production",
     "hero.highlight.degree": "B.S. Computer Science",
     "hero.highlight.cert": "Google Cybersecurity Certificate",
     "hero.highlight.bilingual": "Bilingual · English / Spanish",
@@ -67,11 +84,13 @@ export const ui = {
     "experience.eyebrow": "Career",
     "experience.title": "Experience",
     "experience.current": "Current",
+    "experience.subtitle": "Hands-on technical support, database work, and software development.",
+    "experience.focus": "Focus areas",
 
     "projects.eyebrow": "Portfolio",
     "projects.title": "Projects",
     "projects.subtitle":
-      "Desktop, web, and database projects — from a GPU-accelerated video analysis app to a full-stack help desk system.",
+      "Enterprise, desktop, and web applications, from a billing system in production to a GPU-accelerated video analysis app.",
     "projects.featured": "Featured Project",
     "projects.viewFullSize": "View full size",
     "projects.download": "Download for Windows",
@@ -81,17 +100,26 @@ export const ui = {
     "projects.privateRepo": "Private Repository",
     "projects.liveDemo": "Live Demo",
     "projects.moreOn": "More work on",
+    "projects.capabilities": "Capabilities",
+    "projects.builtWith": "Built with",
+    "projects.more": "More projects",
+    "projects.authorizedOnly": "Internal system, authorized access only",
 
     "education.eyebrow": "Background",
     "education.title": "Education & Certifications",
     "education.viewCertificate": "View Certificate",
     "education.verifyCertificate": "View Certificate — official verification on Coursera",
+    "education.verified": "Verified credential",
 
     "skills.eyebrow": "Toolbox",
     "skills.title": "Skills & Tools",
+    "skills.subtitle": "Technologies and practices I use in real projects and support work.",
 
     "contact.eyebrow": "Contact",
-    "contact.title": "Interested in working together?",
+    "contact.title": "Let's build something meaningful.",
+    "contact.emailLabel": "Email",
+    "contact.elsewhere": "Find me online",
+    "contact.portfolio": "Portfolio",
     "contact.text":
       "I’m open to collaborations, freelance work, or full-time roles. The fastest way to reach me is by email.",
     "contact.based": "Based in Bayamón, Puerto Rico",
@@ -100,6 +128,8 @@ export const ui = {
     "contact.send": "Send me a message",
 
     "footer.builtWith": "Built with Astro & Tailwind CSS",
+    "footer.nav": "Navigate",
+    "footer.connect": "Connect",
 
     "notFound.title": "Page not found · William A. Rosado Pérez",
     "notFound.description": "The page you’re looking for doesn’t exist.",
@@ -108,9 +138,9 @@ export const ui = {
     "notFound.back": "Back to Home",
   },
   es: {
-    "meta.title": "William A. Rosado Pérez — Desarrollador de Software y Soporte IT",
+    "meta.title": "William A. Rosado Pérez — Desarrollador de Software, Soporte IT y Bases de Datos",
     "meta.description":
-      "Desarrollador de software y profesional de soporte IT de Bayamón, Puerto Rico, con un B.S. en Ciencias de Computadoras. Explora proyectos en Python, JavaScript y SQL Server, incluido Puppywill AI Clipper.",
+      "Desarrollador de software y soporte IT y de bases de datos en Bayamón, PR. Aplicaciones full-stack con Node.js y SQL Server, una de ellas en producción.",
     "meta.ogLocale": "es_LA",
     "meta.ogImageAlt": "William A. Rosado Pérez — Portafolio de desarrollador de software",
 
@@ -136,13 +166,30 @@ export const ui = {
     "nav.projects": "Proyectos",
     "nav.skills": "Habilidades",
     "nav.contact": "Contacto",
+    "nav.education": "Educación",
+    "nav.menu": "Menú",
+
+    "a11y.openMenu": "Abrir menú",
+    "a11y.closeMenu": "Cerrar menú",
+    "a11y.roles": "Roles",
+    "a11y.stackDiagram": "Diagrama de las capas en las que trabajo, desde la interfaz hasta la base de datos y el soporte",
 
     "hero.available": "Disponible para trabajar",
     "hero.location": "Bayamón, Puerto Rico",
-    "hero.greeting": "Hola, soy William A. Rosado Pérez",
-    "hero.role": "Desarrollador de Software y Soporte IT",
+    "hero.greeting": "Hola, soy",
+    "hero.role.dev": "Desarrollador de Software",
+    "hero.role.it": "Soporte IT",
+    "hero.role.db": "Soporte de Bases de Datos",
     "hero.bio":
-      "Desarrollo aplicaciones de escritorio y web con Python, JavaScript y SQL Server, y actualmente brindo soporte de help desk y bases de datos en Solutions by Design. B.S. en Ciencias de Computadoras de la Universidad Interamericana de Puerto Rico (2020–2024).",
+      "Desarrollo aplicaciones web full-stack y de escritorio con JavaScript, Node.js, Python y SQL Server, incluido un sistema empresarial de facturación de servicios que ya funciona en producción. En mi día a día brindo soporte de help desk y bases de datos en Solutions by Design.",
+    "hero.scroll": "Explorar",
+    "hero.schema.title": "Un stack, de punta a punta",
+    "hero.schema.interface": "Interfaz",
+    "hero.schema.server": "Servidor",
+    "hero.schema.data": "Base de datos",
+    "hero.schema.support": "Soporte",
+    "hero.schema.supportItems": "Help Desk, redes, Windows",
+    "hero.schema.live": "En producción",
     "hero.highlight.degree": "B.S. en Ciencias de Computadoras",
     "hero.highlight.cert": "Google Cybersecurity Certificate",
     "hero.highlight.bilingual": "Bilingüe · Inglés / Español",
@@ -154,11 +201,13 @@ export const ui = {
     "experience.eyebrow": "Trayectoria",
     "experience.title": "Experiencia",
     "experience.current": "Actual",
+    "experience.subtitle": "Soporte técnico práctico, trabajo con bases de datos y desarrollo de software.",
+    "experience.focus": "Áreas de enfoque",
 
     "projects.eyebrow": "Portafolio",
     "projects.title": "Proyectos",
     "projects.subtitle":
-      "Proyectos de escritorio, web y bases de datos — desde una app de análisis de video acelerada por GPU hasta un sistema de help desk full-stack.",
+      "Aplicaciones empresariales, de escritorio y web, desde un sistema de facturación en producción hasta una app de análisis de video acelerada por GPU.",
     "projects.featured": "Proyecto destacado",
     "projects.viewFullSize": "Ver en tamaño completo",
     "projects.download": "Descargar para Windows",
@@ -168,17 +217,26 @@ export const ui = {
     "projects.privateRepo": "Repositorio privado",
     "projects.liveDemo": "Demo en vivo",
     "projects.moreOn": "Más proyectos en",
+    "projects.capabilities": "Capacidades",
+    "projects.builtWith": "Tecnologías",
+    "projects.more": "Más proyectos",
+    "projects.authorizedOnly": "Sistema interno, acceso solo para usuarios autorizados",
 
     "education.eyebrow": "Formación",
     "education.title": "Educación y certificaciones",
     "education.viewCertificate": "Ver certificado",
     "education.verifyCertificate": "Ver certificado — verificación oficial en Coursera",
+    "education.verified": "Credencial verificada",
 
     "skills.eyebrow": "Herramientas",
     "skills.title": "Habilidades y herramientas",
+    "skills.subtitle": "Tecnologías y prácticas que uso en proyectos reales y en mi trabajo de soporte.",
 
     "contact.eyebrow": "Contacto",
-    "contact.title": "¿Te interesa trabajar conmigo?",
+    "contact.title": "Construyamos algo que genere impacto.",
+    "contact.emailLabel": "Correo",
+    "contact.elsewhere": "Encuéntrame en línea",
+    "contact.portfolio": "Portafolio",
     "contact.text":
       "Estoy disponible para colaboraciones, trabajos freelance o empleos a tiempo completo. La forma más rápida de contactarme es por correo electrónico.",
     "contact.based": "Ubicado en Bayamón, Puerto Rico",
@@ -187,6 +245,8 @@ export const ui = {
     "contact.send": "Envíame un mensaje",
 
     "footer.builtWith": "Hecho con Astro y Tailwind CSS",
+    "footer.nav": "Navegación",
+    "footer.connect": "Conecta",
 
     "notFound.title": "Página no encontrada · William A. Rosado Pérez",
     "notFound.description": "La página que buscas no existe.",

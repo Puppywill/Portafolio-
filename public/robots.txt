@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://wrosado-portafolio.vercel.app/sitemap.xml

@@ -1,0 +1,38 @@
+---
+// WR monogram: the W's last upstroke becomes the R's stem — one continuous line.
+// Pass a unique `id` when the mark appears more than once on a page (gradient ids must be unique).
+interface Props {
+  class?: string;
+  id?: string;
+  title?: string;
+}
+
+const { class: className, id = "wr", title } = Astro.props;
+const gradient = `${id}-grad`;
+---
+
+<svg
+  viewBox="0 0 40 28"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  role={title ? "img" : undefined}
+  aria-hidden={title ? undefined : "true"}
+  aria-label={title}
+>
+  <defs>
+    <linearGradient id={gradient} x1="0" y1="0" x2="40" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4f2fa"></stop>
+      <stop offset="0.55" stop-color="#c4b5fd"></stop>
+      <stop offset="1" stop-color="#8b5cf6"></stop>
+    </linearGradient>
+  </defs>
+  <path
+    class="wr-path"
+    pathLength="1"
+    d="M3 5 9 23l6-12 6 12 6-18v18M27 5h6a5 5 0 0 1 0 10h-6m4 0 6 8"
+    stroke={`url(#${gradient})`}
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>
