@@ -1,0 +1,57 @@
+---
+import SqlServerIcon from "./icons/SqlServer.astro";
+import DatabaseIcon from "./icons/Sql.astro";
+import WindowsIcon from "./icons/Windows.astro";
+import { SKILL_ICONS } from "../data/skill-icons";
+
+export interface Props {
+  label: string;
+  /** Key in SKILL_ICONS, or "sqlserver" / "database" / "windows" for local icons */
+  icon?: string;
+  /** Main technology: brighter chip so the core stack stands out inside its category */
+  core?: boolean;
+  /** Larger chip, used in the core stack panel */
+  size?: "md" | "lg";
+}
+
+const { label, icon, core = false, size = "md" } = Astro.props;
+const brand = icon ? SKILL_ICONS[icon] : undefined;
+const iconClass = size === "lg" ? "size-[18px] shrink-0" : "size-4 shrink-0";
+---
+
+<li
+  class:list={[
+    "chip inline-flex items-center rounded-chip border text-paper",
+    size === "lg" ? "gap-2.5 px-3.5 py-2 text-[15px] font-medium" : "gap-2 px-3 py-1.5 text-sm",
+    core
+      ? "chip-core border-violet-300/35 bg-violet-500/[0.12] font-medium"
+      : "border-[var(--wr-line)] bg-white/[0.035]",
+  ]}
+>
+  {brand && <svg aria-hidden="true" viewBox={brand.viewBox} class={iconClass} xmlns="http://www.w3.org/2000/svg" set:html={brand.svg} />}
+  {icon === "sqlserver" && <SqlServerIcon class={`${iconClass} text-[#e0504f]`} />}
+  {icon === "database" && <DatabaseIcon class={`${iconClass} text-lilac`} />}
+  {icon === "windows" && <WindowsIcon class={`${iconClass} text-[#3d9be9]`} />}
+  {!icon && <span aria-hidden="true" class:list={["size-1.5 shrink-0 rounded-full", core ? "bg-lilac" : "bg-violet-300/60"]} />}
+  <span>{label}</span>
+</li>
+
+<style>
+  .chip {
+    transition:
+      border-color var(--wr-base) var(--wr-ease),
+      background-color var(--wr-base) var(--wr-ease),
+      transform var(--wr-fast) var(--wr-ease);
+  }
+
+  .chip:hover {
+    border-color: var(--wr-line-hi);
+    background: rgb(139 92 246 / 0.1);
+    transform: translateY(-1px);
+  }
+
+  .chip-core:hover {
+    border-color: rgb(196 181 253 / 0.55);
+    background: rgb(139 92 246 / 0.18);
+  }
+</style>

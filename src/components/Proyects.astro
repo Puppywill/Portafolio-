@@ -58,10 +58,10 @@ const TAGS = {
 
 type Tag = (typeof TAGS)[keyof typeof TAGS];
 
-/** One "My role and impact" item: an area of the work and what it covered */
-interface ImpactFact {
-  label: Localized;
-  value: Localized;
+/** One area of my own work on a project ("My role"), stated as what I did */
+interface RoleItem {
+  area: Localized;
+  did: Localized;
 }
 
 interface Project {
@@ -91,8 +91,6 @@ interface Project {
   height: number;
   tags: Tag[];
   features?: Localized<string[]>;
-  /** What the project covers end to end, shown as a capability grid */
-  capabilities?: Localized<string[]>;
   featured?: boolean;
   /** Optional project status badge (e.g. not yet deployed) */
   status?: Localized;
@@ -100,8 +98,8 @@ interface Project {
   statusTone?: "live" | "pending";
   /** Use "View on GitHub" instead of "View Code" for the repository button */
   githubLabel?: "viewOnGithub";
-  /** "My role and impact": a one-line summary plus the areas of work */
-  impact?: { summary: Localized; facts: ImpactFact[] };
+  /** "My role": what I personally did; technologies belong in `tags`, features in `features` */
+  role?: RoleItem[];
 }
 
 // TODO(clipper): add a screenshot that shows analysis results (ranked moments + scores) at
@@ -171,8 +169,8 @@ const PROJECTS: Project[] = [
     },
     statusTone: "live",
     description: {
-      en: "An internal web application for service billing, deployed in production and developed as an alternative to the Microsoft Access-based billing process. It allows technicians to record service hours by client and project while administrators manage billing, generate invoices, and produce service-hour reports.",
-      es: "Una aplicación web interna de facturación de servicios, desplegada en producción y desarrollada como alternativa al proceso de facturación basado en Microsoft Access. Permite a los técnicos registrar horas de servicio por cliente y proyecto, mientras los administradores gestionan la facturación, generan facturas y preparan reportes de horas de servicio.",
+      en: "An internal web application where technicians log service hours and administrators handle billing and reporting. It runs in production as an alternative to the Microsoft Access-based billing process.",
+      es: "Una aplicación web interna donde los técnicos registran sus horas de servicio y los administradores gestionan la facturación y los reportes. Funciona en producción como alternativa al proceso de facturación basado en Microsoft Access.",
     },
     production: "https://services.sbdapp.online/",
     privateRepo: true,
@@ -185,42 +183,36 @@ const PROJECTS: Project[] = [
     height: 888,
     // Only the public login screen is shown: internal screens, client data, invoices and
     // reports stay private unless the company authorizes them.
-    impact: {
-      summary: {
-        en: "A web application to manage service hours, billing, and reports, built as an alternative to the Microsoft Access-based billing process.",
-        es: "Una aplicación web para gestionar horas de servicio, facturación y reportes, desarrollada como alternativa al proceso de facturación basado en Microsoft Access.",
+    role: [
+      {
+        area: { en: "Full-stack development", es: "Desarrollo Full-Stack" },
+        did: {
+          en: "Built both the user interface and the server-side application.",
+          es: "Desarrollé la interfaz de usuario y la aplicación del lado del servidor.",
+        },
       },
-      facts: [
-        {
-          label: { en: "Full-stack development", es: "Desarrollo Full-Stack" },
-          value: {
-            en: "Front-end and back-end with HTML, CSS, JavaScript, Node.js, and Express",
-            es: "Front-end y back-end con HTML, CSS, JavaScript, Node.js y Express",
-          },
+      {
+        area: { en: "Database", es: "Base de datos" },
+        did: {
+          en: "Developed the data layer for service hours, billing, and reports.",
+          es: "Desarrollé la capa de datos para las horas de servicio, la facturación y los reportes.",
         },
-        {
-          label: { en: "SQL Server", es: "SQL Server" },
-          value: {
-            en: "The database behind service hours, billing, and reports",
-            es: "La base de datos detrás de las horas de servicio, la facturación y los reportes",
-          },
+      },
+      {
+        area: { en: "Quality assurance", es: "Control de calidad (QA)" },
+        did: {
+          en: "Tested the service-hour, billing, and reporting workflows.",
+          es: "Probé los flujos de horas de servicio, facturación y reportes.",
         },
-        {
-          label: { en: "Quality assurance", es: "Control de calidad (QA)" },
-          value: {
-            en: "Testing of the service-hour, billing, and reporting workflows",
-            es: "Pruebas de los flujos de horas de servicio, facturación y reportes",
-          },
+      },
+      {
+        area: { en: "Production deployment", es: "Despliegue en producción" },
+        did: {
+          en: "Deployed the application to production, where it runs as an internal system.",
+          es: "Desplegué la aplicación en producción, donde funciona como sistema interno.",
         },
-        {
-          label: { en: "Production deployment", es: "Despliegue en producción" },
-          value: {
-            en: "Deployed and running as a live internal system",
-            es: "Desplegado y funcionando como sistema interno en producción",
-          },
-        },
-      ],
-    },
+      },
+    ],
     tags: [TAGS.Html, TAGS.Css, TAGS.JavaScript, TAGS.Node, TAGS.Express, TAGS.Sql],
     features: {
       en: [
@@ -234,32 +226,6 @@ const PROJECTS: Project[] = [
         "Facturas manuales en PDF con IVU opcional de 11.5%",
         "Reportes por técnico, cliente y proyecto con horas facturadas y no facturadas, exportables a PDF y Excel",
         "Acceso por roles (Admin, Project Manager, Technician) con autenticación y controles administrativos",
-      ],
-    },
-    capabilities: {
-      en: [
-        "Front-end",
-        "Back-end",
-        "SQL Server",
-        "Authentication",
-        "Role-based access",
-        "Service billing",
-        "PDF invoices",
-        "Reporting",
-        "Excel exports",
-        "Production deployment",
-      ],
-      es: [
-        "Front-end",
-        "Back-end",
-        "SQL Server",
-        "Autenticación",
-        "Acceso por roles",
-        "Facturación de servicios",
-        "Facturas en PDF",
-        "Reportes",
-        "Exportación a Excel",
-        "Despliegue en producción",
       ],
     },
     featured: true,
@@ -481,75 +447,56 @@ if (pendingTodos.length && lang === "en") {
             </div>
           </div>
 
-          <!-- Details: capabilities, features, stack -->
+          <!-- Details: what it does, what I did, what it is built with -->
           <div
             class:list={[
-              "relative mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-white/[0.07] px-2 pb-2 pt-7 sm:px-3 lg:mt-8 lg:gap-10 lg:px-2",
-              project.capabilities ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]" : "",
+              "relative mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-white/[0.07] px-2 pb-2 pt-7 sm:px-3 lg:mt-8 lg:gap-x-12 lg:gap-y-9 lg:px-2",
+              project.role && "lg:grid-cols-2",
             ]}
           >
-            {project.impact && (
-              <div class="lg:col-span-2">
-                <h4 class="text-sm font-semibold text-paper">{t("projects.roleImpact")}</h4>
-                <p class="mt-3 max-w-[70ch] text-pretty text-[15px] leading-relaxed text-[var(--wr-muted)] md:text-base">
-                  {project.impact.summary[lang]}
-                </p>
-                <dl class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {project.impact.facts.map((fact) => (
-                    <div class="impact-fact relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-black/25 px-4 py-4">
+            {project.features && (
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold text-paper">{t("a11y.keyFeatures")}</h4>
+                <ul class:list={["mt-4 grid gap-3", !project.role && "md:grid-cols-2 md:gap-x-8"]}>
+                  {project.features[lang].map((feature) => (
+                    <li class="flex gap-x-3 text-[15px] leading-relaxed text-[var(--wr-muted)]">
+                      <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet-500/20 text-violet-200">
+                        <CheckIcon class="size-3.5" />
+                      </span>
+                      <span class="text-pretty">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {project.role && (
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold text-paper">{t("projects.myRole")}</h4>
+                <dl class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {project.role.map((item) => (
+                    <div class="role-item relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-black/25 px-4 py-4">
                       <dt class="flex items-center gap-2 text-sm font-semibold text-paper">
                         <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-lilac shadow-[0_0_8px_rgb(167_139_250)]" />
-                        {fact.label[lang]}
+                        {item.area[lang]}
                       </dt>
-                      <dd class="mt-2 text-pretty text-sm leading-relaxed text-[var(--wr-muted)]">{fact.value[lang]}</dd>
+                      <dd class="mt-2 text-pretty text-sm leading-relaxed text-[var(--wr-muted)]">{item.did[lang]}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
             )}
 
-            {project.capabilities && (
-              <div class="min-w-0">
-                <h4 class="text-sm font-semibold text-paper">{t("projects.capabilities")}</h4>
-                <ul class="mt-4 grid grid-cols-2 gap-2">
-                  {project.capabilities[lang].map((cap) => (
-                    <li class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-black/20 px-3 py-2.5 text-sm font-medium text-paper">
-                      <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-lilac shadow-[0_0_8px_rgb(167_139_250)]" />
-                      {cap}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div class="grid min-w-0 content-start gap-8">
-              {project.features && (
-                <div>
-                  <h4 class="text-sm font-semibold text-paper">{t("a11y.keyFeatures")}</h4>
-                  <ul class:list={["mt-4 grid gap-3", !project.capabilities && "md:grid-cols-2 md:gap-x-8"]}>
-                    {project.features[lang].map((feature) => (
-                      <li class="flex gap-x-3 text-[15px] leading-relaxed text-[var(--wr-muted)]">
-                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet-500/20 text-violet-200">
-                          <CheckIcon class="size-3.5" />
-                        </span>
-                        <span class="text-pretty">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div>
-                <h4 class="text-sm font-semibold text-paper">{t("projects.builtWith")}</h4>
-                <ul class="mt-4 flex flex-wrap gap-2" aria-label={t("a11y.technologies")}>
-                  {project.tags.map((tag) => (
-                    <li class={`inline-flex items-center gap-x-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ring-1 ${tag.class}`}>
-                      <tag.icon class="size-4" />
-                      {tag.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div class:list={["min-w-0", project.role && "lg:col-span-2"]}>
+              <h4 class="text-sm font-semibold text-paper">{t("projects.builtWith")}</h4>
+              <ul class="mt-4 flex flex-wrap gap-2" aria-label={t("a11y.technologies")}>
+                {project.tags.map((tag) => (
+                  <li class={`inline-flex items-center gap-x-2 rounded-full px-3 py-1.5 text-[13px] font-semibold ring-1 ${tag.class}`}>
+                    <tag.icon class="size-4" />
+                    {tag.name}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </article>
@@ -663,7 +610,7 @@ if (pendingTodos.length && lang === "en") {
     pointer-events: none;
   }
 
-  .impact-fact::before {
+  .role-item::before {
     content: "";
     position: absolute;
     inset: 0 0 auto;
@@ -686,13 +633,8 @@ if (pendingTodos.length && lang === "en") {
   aria-label={t("a11y.projectScreenshot")}
   class="lightbox m-auto max-h-[94vh] w-[min(1280px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-[rgb(5_4_10/0.86)] backdrop:backdrop-blur-md"
 >
-  <figure>
-    <img
-      id="lightbox-img"
-      src=""
-      alt=""
-      class="max-h-[84vh] w-full rounded-2xl border border-white/10 bg-[var(--wr-night)] object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]"
-    />
+  <!-- The image is created on first open, so the page never ships an <img> without a source -->
+  <figure id="lightbox-figure">
     <figcaption id="lightbox-caption" class="mt-3 text-center text-sm text-[var(--wr-muted)]"></figcaption>
   </figure>
   <button
@@ -732,12 +674,26 @@ if (pendingTodos.length && lang === "en") {
 
 <script>
   const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
-  const img = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  const figure = document.getElementById("lightbox-figure");
   const caption = document.getElementById("lightbox-caption");
 
-  if (dialog && img && typeof dialog.showModal === "function") {
+  let img: HTMLImageElement | null = null;
+  const lightboxImage = () => {
+    if (!img) {
+      img = document.createElement("img");
+      img.id = "lightbox-img";
+      img.decoding = "async";
+      img.className =
+        "max-h-[84vh] w-full rounded-2xl border border-white/10 bg-[var(--wr-night)] object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]";
+      figure?.insertBefore(img, caption);
+    }
+    return img;
+  };
+
+  if (dialog && figure && typeof dialog.showModal === "function") {
     document.querySelectorAll<HTMLButtonElement>("[data-lightbox]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
+        const img = lightboxImage();
         img.src = trigger.dataset.lightbox ?? "";
         img.alt = trigger.dataset.alt ?? "";
         if (caption) caption.textContent = trigger.dataset.alt ?? "";

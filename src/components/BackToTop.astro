@@ -28,20 +28,50 @@ const t = useTranslations(getLang(Astro.currentLocale));
 <script>
   const button = document.getElementById("back-to-top");
   if (button) {
-    // Only one "back to top" at a time: the floating button steps aside once the
-    // footer (which has its own link) comes into view.
+    // On narrower screens the button would sit on top of text while reading, so there it
+    // appears only when scrolling back up (the moment someone wants to return to the top)
+    // and steps aside again when scrolling down or after a short pause. On wide screens it
+    // sits in the empty margin outside the content and stays put.
+    const narrow = window.matchMedia("(max-width: 1279px)");
     let footerVisible = false;
-    const toggle = () => {
-      button.dataset.hidden = String(window.scrollY < 600 || footerVisible);
+    let lastY = window.scrollY;
+    let scrollingUp = false;
+    let idleTimer = 0;
+
+    const update = () => {
+      const held = button.matches(":hover, :focus-visible");
+      const wanted = window.scrollY >= 600 && !footerVisible && (!narrow.matches || scrollingUp || held);
+      button.dataset.hidden = String(!wanted);
     };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 4) scrollingUp = y < lastY;
+      lastY = y;
+      update();
+      window.clearTimeout(idleTimer);
+      if (narrow.matches) {
+        idleTimer = window.setTimeout(() => {
+          scrollingUp = false;
+          update();
+        }, 2500);
+      }
+    };
+
+    // Only one "back to top" at a time: the footer has its own link.
     const footer = document.querySelector("footer");
     if (footer && "IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         footerVisible = entry.isIntersecting;
-        toggle();
+        update();
       }).observe(footer);
     }
-    toggle();
-    window.addEventListener("scroll", toggle, { passive: true });
+
+    // Keep it in place while a pointer or keyboard user is on it
+    button.addEventListener("blur", update);
+    button.addEventListener("mouseleave", update);
+    narrow.addEventListener("change", update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
   }
 </script>
