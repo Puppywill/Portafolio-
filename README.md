@@ -41,7 +41,7 @@ GitHub: [https://github.com/Puppywill/Puppywill-AI-Clipper](https://github.com/P
 
 Type: Full-Stack Web Application · SQL Server
 
-Internal web application deployed in production, developed as an alternative to an Access-based service billing process. Technicians can record service hours by client and project, while administrators manage billing, generate PDF invoices, and produce service-hour reports.
+Internal web application deployed in production, developed as an alternative to the Microsoft Access-based billing process. Technicians can record service hours by client and project, while administrators manage billing, generate PDF invoices, and produce service-hour reports.
 
 Status: Live in Production 🟢
 

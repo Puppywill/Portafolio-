@@ -1,5 +1,5 @@
 ---
-import ExperienceItem from "./ExperienceItem.astro";
+import ExperienceItem, { type Highlight } from "./ExperienceItem.astro";
 import { getLang, useTranslations, type Localized } from "../i18n/ui";
 
 const lang = getLang(Astro.currentLocale);
@@ -22,7 +22,7 @@ interface Job {
   date: Localized;
   title: Localized;
   company: string;
-  highlights: Localized<string[]>;
+  highlights: Localized<Highlight[]>;
   tags: Localized<string[]>;
   current?: boolean;
 }
@@ -36,12 +36,20 @@ const EXPERIENCE: Job[] = [
     company: "Solutions by Design (SBD) · Bayamón, PR",
     highlights: {
       en: [
+        {
+          text: "Designed, developed, and deployed the {link}, as an alternative to the Microsoft Access-based billing process.",
+          link: { label: "Service Billing System", href: "#service-billing-system" },
+        },
         "Provide on-site and remote technical support to internal users, diagnosing and resolving hardware, software, and connectivity issues.",
         "Assist with SQL database tasks, including queries, backups, and data validation.",
         "Perform QA for institutional websites (events, news, galleries), ensuring correct spelling, formatting, and no duplicates, following PRITS documentation standards.",
         "Document support activities and maintain system accuracy.",
       ],
       es: [
+        {
+          text: "Diseñé, desarrollé y desplegué el {link}, como alternativa al proceso de facturación basado en Microsoft Access.",
+          link: { label: "Service Billing System", href: "#service-billing-system" },
+        },
         "Brindo soporte técnico presencial y remoto a usuarios internos, diagnosticando y resolviendo problemas de hardware, software y conectividad.",
         "Apoyo en tareas de bases de datos SQL, incluidas consultas, respaldos y validación de datos.",
         "Realizo QA de sitios web institucionales (eventos, noticias, galerías), asegurando ortografía y formato correctos y sin duplicados, siguiendo los estándares de documentación de PRITS.",
@@ -49,8 +57,8 @@ const EXPERIENCE: Job[] = [
       ],
     },
     tags: {
-      en: ["SQL Server", "Backups", "Help Desk", "Networking", "Windows", "QA"],
-      es: ["SQL Server", "Respaldos", "Help Desk", "Redes", "Windows", "QA"],
+      en: ["SQL Server", "Node.js", "Express", "Backups", "Help Desk", "Networking", "Windows", "QA"],
+      es: ["SQL Server", "Node.js", "Express", "Respaldos", "Help Desk", "Redes", "Windows", "QA"],
     },
     current: true,
   },
@@ -62,12 +70,14 @@ const EXPERIENCE: Job[] = [
       en: [
         "Developed apps with VB.NET + MySQL and SQL Server.",
         "Created WordPress / Elementor websites.",
-        "Built this personal portfolio with Astro + Tailwind; deployments on Vercel and local XAMPP.",
+        // TODO(experience): add a concrete, verifiable result for ServiciosCamuy (what was delivered and its outcome).
+        // TODO(experience): add a concrete, verifiable result for LicitadoresProduction (what was delivered and its outcome).
       ],
       es: [
         "Desarrollé aplicaciones con VB.NET + MySQL y SQL Server.",
         "Creé sitios web con WordPress / Elementor.",
-        "Construí este portafolio personal con Astro + Tailwind; despliegues en Vercel y XAMPP local.",
+        // TODO(experience): añadir un resultado concreto y verificable de ServiciosCamuy (qué se entregó y su resultado).
+        // TODO(experience): añadir un resultado concreto y verificable de LicitadoresProduction (qué se entregó y su resultado).
       ],
     },
     tags: {

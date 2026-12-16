@@ -13,11 +13,11 @@ import { CONTACT } from "../data/contact";
 import { getLang, useTranslations } from "../i18n/ui";
 
 const t = useTranslations(getLang(Astro.currentLocale));
+const [emailUser, emailDomain] = CONTACT.email.split("@");
 
 const LINKS = [
   { name: "LinkedIn", href: CONTACT.linkedin, display: "in/william-a-rosado-pérez", icon: LinkedInIcon },
   { name: "GitHub", href: CONTACT.github, display: "github.com/Puppywill", icon: GithubIcon },
-  { name: t("contact.portfolio"), href: CONTACT.portfolio, display: "wrosado-portafolio.vercel.app", icon: WRMark },
 ];
 ---
 
@@ -25,8 +25,8 @@ const LINKS = [
   <div aria-hidden="true" class="contact-light"></div>
   <WRMark id="wr-contact" class="pointer-events-none absolute -bottom-10 -right-6 h-56 w-auto opacity-[0.07] sm:h-72" />
 
-  <div class="relative grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
-    <div>
+  <div class="relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14">
+    <div class="min-w-0">
       <h2 id="contact-title" class="text-balance text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-paper sm:text-6xl lg:text-[4.25rem]">
         {t("contact.title")}
       </h2>
@@ -39,17 +39,18 @@ const LINKS = [
       </p>
     </div>
 
-    <div class="wr-glass rounded-[24px] p-4 sm:p-6">
+    <div class="wr-glass min-w-0 rounded-[24px] p-4 sm:p-6">
       <p id="email-label" class="px-1 text-sm font-medium text-[var(--wr-muted)]">{t("contact.emailLabel")}</p>
       <!-- Email with copy button: works even when no mail app is configured -->
-      <div class="mt-2 flex w-full items-center gap-2 rounded-full border border-[var(--wr-line-hi)] bg-black/35 p-1.5 pl-4">
+      <div class="mt-2 flex w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-[22px] border border-[var(--wr-line-hi)] bg-black/35 p-1.5 pl-4">
         <MailIcon class="hidden size-4 shrink-0 text-lilac sm:block" />
         <a
           href={`mailto:${CONTACT.email}`}
           aria-describedby="email-label"
-          class="min-w-0 flex-1 truncate py-2 text-left text-[15px] font-medium text-paper hover:text-lilac sm:text-base"
+          class="min-w-0 grow py-2 text-left text-[15px] font-medium text-paper [overflow-wrap:anywhere] hover:text-lilac sm:text-base"
         >
-          {CONTACT.email}
+          <!-- On narrow screens the address wraps right after the "@" instead of overflowing -->
+          {emailUser}@<wbr />{emailDomain}
         </a>
         <button
           type="button"
@@ -58,7 +59,7 @@ const LINKS = [
           data-label-copy={t("contact.copy")}
           data-label-copied={t("contact.copied")}
           data-status={t("a11y.emailCopied")}
-          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+          class="ml-auto inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
         >
           <span data-icon="copy"><CopyIcon class="size-4" /></span>
           <span data-icon="check" hidden><CheckIcon class="size-4 text-emerald-300" /></span>

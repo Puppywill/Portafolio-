@@ -20,15 +20,27 @@ const t = useTranslations(getLang(Astro.currentLocale));
     opacity: 0;
     transform: translateY(12px);
     pointer-events: none;
+    visibility: hidden;
+    transition: opacity 300ms, transform 300ms, visibility 0s 300ms;
   }
 </style>
 
 <script>
   const button = document.getElementById("back-to-top");
   if (button) {
+    // Only one "back to top" at a time: the floating button steps aside once the
+    // footer (which has its own link) comes into view.
+    let footerVisible = false;
     const toggle = () => {
-      button.dataset.hidden = String(window.scrollY < 600);
+      button.dataset.hidden = String(window.scrollY < 600 || footerVisible);
     };
+    const footer = document.querySelector("footer");
+    if (footer && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        footerVisible = entry.isIntersecting;
+        toggle();
+      }).observe(footer);
+    }
     toggle();
     window.addEventListener("scroll", toggle, { passive: true });
   }

@@ -37,7 +37,7 @@ export const ui = {
     "a11y.technologies": "Technologies",
     "a11y.techAndSkills": "Technologies and skills",
     "a11y.keyFeatures": "Key features",
-    "a11y.availableBadge": "Available to work — view my LinkedIn profile",
+    "a11y.availableBadge": "Available to work — go to contact",
     "a11y.screenshotOf": "Screenshot of",
     "a11y.enlargeScreenshot": "Enlarge screenshot of",
     "a11y.projectScreenshot": "Project screenshot",
@@ -57,7 +57,7 @@ export const ui = {
     "a11y.roles": "Roles",
     "a11y.stackDiagram": "Diagram of the layers I work across, from interface to database and support",
 
-    "hero.available": "Available To Work",
+    "hero.available": "Available to work",
     "hero.location": "Bayamón, Puerto Rico",
     "hero.greeting": "Hi, I'm",
     "hero.role.dev": "Software Developer",
@@ -104,6 +104,8 @@ export const ui = {
     "projects.builtWith": "Built with",
     "projects.more": "More projects",
     "projects.authorizedOnly": "Internal system, authorized access only",
+    "projects.productionHint": "Opens the system's sign-in screen",
+    "projects.roleImpact": "My role and impact",
 
     "education.eyebrow": "Background",
     "education.title": "Education & Certifications",
@@ -119,7 +121,6 @@ export const ui = {
     "contact.title": "Let's build something meaningful.",
     "contact.emailLabel": "Email",
     "contact.elsewhere": "Find me online",
-    "contact.portfolio": "Portfolio",
     "contact.text":
       "I’m open to collaborations, freelance work, or full-time roles. The fastest way to reach me is by email.",
     "contact.based": "Based in Bayamón, Puerto Rico",
@@ -154,7 +155,7 @@ export const ui = {
     "a11y.technologies": "Tecnologías",
     "a11y.techAndSkills": "Tecnologías y habilidades",
     "a11y.keyFeatures": "Funciones principales",
-    "a11y.availableBadge": "Disponible para trabajar — ver mi perfil de LinkedIn",
+    "a11y.availableBadge": "Disponible para trabajar — ir a contacto",
     "a11y.screenshotOf": "Captura de",
     "a11y.enlargeScreenshot": "Ampliar captura de",
     "a11y.projectScreenshot": "Captura del proyecto",
@@ -221,6 +222,8 @@ export const ui = {
     "projects.builtWith": "Tecnologías",
     "projects.more": "Más proyectos",
     "projects.authorizedOnly": "Sistema interno, acceso solo para usuarios autorizados",
+    "projects.productionHint": "Lleva a la pantalla de acceso del sistema",
+    "projects.roleImpact": "Mi rol e impacto",
 
     "education.eyebrow": "Formación",
     "education.title": "Educación y certificaciones",
@@ -236,7 +239,6 @@ export const ui = {
     "contact.title": "Construyamos algo que genere impacto.",
     "contact.emailLabel": "Correo",
     "contact.elsewhere": "Encuéntrame en línea",
-    "contact.portfolio": "Portafolio",
     "contact.text":
       "Estoy disponible para colaboraciones, trabajos freelance o empleos a tiempo completo. La forma más rápida de contactarme es por correo electrónico.",
     "contact.based": "Ubicado en Bayamón, Puerto Rico",
