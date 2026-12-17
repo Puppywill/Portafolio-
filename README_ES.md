@@ -37,30 +37,54 @@ GitHub: [https://github.com/Puppywill/Puppywill-AI-Clipper](https://github.com/P
 
 ### Service Billing System
 
-![Pantalla de inicio de sesión de Service Billing System](public/screenshots/service-billing-system-login.webp)
+![Panel de resumen de Service Billing System (entorno de demostración — datos ficticios)](public/projects/sbs-dashboard.webp)
 
-Tipo: Aplicación web Full-Stack · SQL Server
+Tipo: Aplicación web Full-Stack · SQL Server / PostgreSQL
 
-Aplicación web interna desplegada en producción, desarrollada como alternativa al proceso de facturación basado en Microsoft Access. Permite a los técnicos registrar horas de servicio por cliente y proyecto, mientras los administradores gestionan la facturación, generan facturas en PDF y producen reportes de horas de servicio.
+Aplicación web interna donde los técnicos registran sus horas de servicio y los administradores gestionan la facturación y los reportes. Funciona en producción como alternativa al proceso de facturación basado en Microsoft Access.
 
 Estado: En producción 🟢
 
+> Las capturas provienen del entorno de demostración del sistema y solo muestran datos ficticios. Se publican con autorización de la empresa.
+
 Funciones principales:
 
-- Registro de horas de servicio por cliente y proyecto
-- Generación manual de facturas en PDF con IVU opcional de 11.5%
-- Reportes de horas de servicio exportables a PDF y Excel
-- Acceso por roles (Admin, Project Manager, Technician)
-- Base de datos SQL Server
+- Panel de resumen con filtros por período y gráficas de horas por mes, cliente, proyecto y técnico
+- Catálogo de clientes y proyectos con contratos, horas contratadas y alertas del estado del contrato
+- Registros de servicio con cálculo automático de horas y estados Pendiente, Procesado y Cancelado
+- Facturación a partir de los registros de servicio y facturas manuales en PDF con IVU opcional de 11.5%
+- Reportes filtrados por fecha, técnico, cliente, proyecto y estado, exportables a PDF y Excel
+- Acceso por roles (Admin, Project Manager, Technician) validado en el servidor, con autenticación de dos factores (2FA)
+- Temas claro y oscuro, interfaz en inglés y español, y diseño adaptado a teléfonos
+
+Mi participación:
+
+- Desarrollo Full-Stack: diseñé y desarrollé el sistema original, tanto la interfaz de usuario como la aplicación del lado del servidor
+- Base de datos: desarrollé la capa de datos para SQL Server y PostgreSQL y migré los datos existentes de Microsoft Access
+- Control de calidad (QA): preparé la versión de evaluación (UAT), probé los flujos de principio a fin y verifiqué la accesibilidad (WCAG 2.1 AA) con axe-core
+- Despliegue en producción: desplegué la aplicación en producción como sistema interno de la empresa
+- Manual de usuario y documentación técnica: escribí la edición original y su actualización completa para la versión 1.1.0
+
+La integración de las mejoras de la versión 1.1.0, incluida la nueva interfaz, estuvo a cargo de otra persona del equipo.
+
+Retos y decisiones técnicas:
+
+- **De Microsoft Access a una aplicación web multiusuario:** sustituí el proceso basado en Access por una aplicación web con una base de datos central en el servidor y migré los datos existentes de Access.
+- **Una capa de datos, dos motores de base de datos:** la capa de datos funciona con Microsoft SQL Server o con PostgreSQL.
+- **Permisos validados en el servidor:** los permisos de Admin, Project Manager y Technician los valida el servidor; no dependen solo de ocultar opciones en la interfaz.
+- **Horas y estado de facturación con SQL:** las horas se calculan a partir de los rangos horarios de cada registro, y las consultas SQL separan las horas facturadas de las no facturadas.
+- **Facturas y reportes generados en el servidor:** las facturas en PDF y la exportación de reportes a PDF y Excel se generan en el servidor.
 
 Tecnologías utilizadas:
 
+- React
+- JavaScript
 - HTML
 - CSS
-- JavaScript
 - Node.js
 - Express
 - SQL Server
+- PostgreSQL
 
 Sitio en producción: [https://services.sbdapp.online/](https://services.sbdapp.online/) _(sistema interno — acceso solo para usuarios autorizados)_
 

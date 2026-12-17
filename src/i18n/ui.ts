@@ -105,6 +105,9 @@ export const ui = {
     "projects.authorizedOnly": "Internal system, authorized access only",
     "projects.productionHint": "Opens the system's sign-in screen",
     "projects.myRole": "My role",
+    "projects.gallery": "Inside the system",
+    "projects.challenges": "Technical challenges & decisions",
+    "projects.demoData": "Demo environment — fictional data",
 
     "education.eyebrow": "Background",
     "education.title": "Education & Certifications",
@@ -224,6 +227,9 @@ export const ui = {
     "projects.authorizedOnly": "Sistema interno, acceso solo para usuarios autorizados",
     "projects.productionHint": "Lleva a la pantalla de acceso del sistema",
     "projects.myRole": "Mi participación",
+    "projects.gallery": "Recorrido por el sistema",
+    "projects.challenges": "Retos y decisiones técnicas",
+    "projects.demoData": "Entorno de demostración — datos ficticios",
 
     "education.eyebrow": "Formación",
     "education.title": "Educación y certificaciones",
